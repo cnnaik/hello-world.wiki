@@ -1,1 +1,1 @@
-Welcome to the hello-world wiki!
+Welcome to the Jenkins wiki!
