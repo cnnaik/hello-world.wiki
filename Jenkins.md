@@ -39,7 +39,7 @@
 11. Click “Save” at bottom of the page
 
 ## Building a Jenkins Job
-1. Click on New Item - Give a name
+1. On Jenkins dashboard click on New Item - Give a name
 2. Configure the Job - Select Execute Shell under Build 
    ![](C:\Users\chandranana_naik\Desktop\Jen\Jen_BUild.png)
 3. Paste the job script in build block -> Save.
