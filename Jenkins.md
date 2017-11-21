@@ -1,5 +1,3 @@
-# Jenkins
-
 ## Overview
 * The leading open source automation server, 
 * Provides hundreds of plugins to support building, deploying and automating any project.
