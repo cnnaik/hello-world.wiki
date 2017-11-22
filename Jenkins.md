@@ -3,14 +3,13 @@
 * Provides hundreds of plugins to support building, deploying and automating any project.
 * Used to automate all sorts of tasks related to building, testing, and deploying software.
 
-## Building Jenkins
-1. Create a container with ubuntu:16.04 on x86 Ubuntu VM (Expose a port to run Jenkins on 8080)
-2. Build Jenkins to start Jenkins service on this VM - Refer steps from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Jenkins) for building on Ubuntu
-3. In the browser of your system, give the IP_address_VM:exposed_port to run Jenkins
-  
-   Example : http://10.53.16.34:1111
+## Build & Launch Jenkins on x86
+1.Build Jenkins to start Jenkins service on this VM
 
-   This will start the Jenkins server to run the job.
+  Refer steps from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Jenkins) for building on Ubuntu
+2.In the browser of your system, give the IP_address_VM:exposed_port to run Jenkins
+  
+  This will start the Jenkins server to run the job.
 
 ## Install & Configure SSH Plugin on Jenkins
 ### Installation
