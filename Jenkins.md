@@ -4,12 +4,12 @@
 * Used to automate all sorts of tasks related to building, testing, and deploying software.
 
 ## Build & Launch Jenkins on x86
-1.Build Jenkins to start Jenkins service on this VM
+1. Build Jenkins to start Jenkins service on your VM
 
-  Refer steps from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Jenkins) for building on Ubuntu
-2.In the browser of your system, give the IP_address_VM:exposed_port to run Jenkins
+   Refer steps from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Jenkins) for building on Ubuntu
+2. In the browser of your system, give the **IP_address_VM:exposed_port** to run Jenkins
   
-  This will start the Jenkins server to run the job.
+   This will start the Jenkins server to run the job.
 
 ## Install & Configure SSH Plugin on Jenkins
 ### Installation
