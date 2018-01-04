@@ -12,6 +12,7 @@ _**General Notes:**_
 *  RHEL 
 
 *  SLES 12 SP3
+
          zypper install gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libtcmalloc4 
          libvmmalloc1 libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils 
          plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2libsqlite3-0 tcl tcl-devel libuuid-devel libuuid-devel-
@@ -33,6 +34,6 @@ _**General Notes:**_
          make install
 
 ### 4. Execute MaxScale Test Cases	
-	ctest
+	 ctest
 
 	
