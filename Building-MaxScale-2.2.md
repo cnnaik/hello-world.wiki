@@ -71,7 +71,7 @@ _**General Notes:**_
        ./configure --without-pcre2-jit
 
 
-   To build MaxScale run the following command
+####  3.2.1 To build MaxScale run the following command
 
         cmake  -DBUILD_TESTS=Y ..
         make
