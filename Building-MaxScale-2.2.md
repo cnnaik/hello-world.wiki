@@ -1,6 +1,9 @@
 # Building MaxScale
 
-The instructions provided below specify the steps to build MaxScale 2.2 on Linux on IBM Z for SLES 12 SP3.
+The instructions provided below specify the steps to build MaxScale 2.2 on Linux on IBM Z for following ditro:
+* RHEL (7.1,7.2,7.3,7.4)
+* SLES (11 SP4,12,12 SP1,12 SP2,12 SP3)
+* Ubuntu (16.04,17.04,17.10)
 
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -9,18 +12,33 @@ _**General Notes:**_
 
 ### 1. Install the Build Dependencies
 
-*  RHEL 
+*  RHEL (7.3)
+        yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core libtcmalloc4 
+        libvmmalloc1 libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar coreutils plotutils 
+        sqlite3-devel sqlite3 sqlite2-devel sqlite2libsqlite3-0 tcl tcl-devel libuuid-devel libuuid-devel-static 
+        libgnutls-openssl-devel libgnutls-devel libgcrypt-devel make ncurses-devel libcurl-devel  mariadb-devel mariadb-
+        embedded-devel lua-static.s390 lua-static.s390x pam-devel.s390 pam-devel.s390x pam.s390x lua-devel.s390x lua-
+        static.s390x redhat-lsb.s390x gnutls-devel.s390x
 
-*  SLES 12 SP3
+*  SLES (12,12 SP1,12 SP2,12 SP3)
 
          zypper install gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libtcmalloc4 
          libvmmalloc1 libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils 
          plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2libsqlite3-0 tcl tcl-devel libuuid-devel libuuid-devel-
          static libgnutls-openssl-devel libgnutls-devel libgcrypt-devel
 	 
-* Ubuntu 
-	 
-	 
+* Ubuntu (16.04)
+         apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils 
+         libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc mariadb-client libmariadb2 libmariadbd-dev 
+         librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-dev libgnutls-openssl27 
+         libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev
+
+* Ubuntu (17.04)	 
+	 apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils 
+         libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc  librabbitmq-dev valgrind  libsqlite3-dev 
+         libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-openssl27 libgnutls28-dev libgcrypt11-dev libdmalloc-dev 
+         libdmalloc5 libjemalloc-dev uuid uuid-dev
+
 ### 2. Get MaxScale source code 
          git clone https://github.com/mariadb-corporation/MaxScale.git
          cd MaxScale
