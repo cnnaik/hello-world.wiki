@@ -7,7 +7,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-1. Install the Build Dependencies
+### 1. Install the Build Dependencies
 
    a) RHEL 
 
@@ -20,21 +20,21 @@ _**General Notes:**_
    c) Ubuntu 
 	 
 	 
-2. Get MaxScale source code 
+### 2. Get MaxScale source code 
          git clone https://github.com/mariadb-corporation/MaxScale.git
          cd MaxScale
          git checkout 2.2
 	 
-3. Build the source and install MaxScale
+### 3. Build the source and install MaxScale
  
-     To build neo4j run the following command
-     ```
-     cmake  -DBUILD_TESTS=Y ..
-     ```
-     make
-     make install
+         To build MaxScale run the following command
+         ```
+         cmake  -DBUILD_TESTS=Y ..
+         ```
+         make
+         make install
 
-4. Exwcute MaxScale Test Cases
+### 4. Execute MaxScale Test Cases
 	
 	ctest
 	
