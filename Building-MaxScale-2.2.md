@@ -44,7 +44,7 @@ _**General Notes:**_
 	 
 ### 2. Build CMake from Source (Only for RHEL 7.3)
  
-        Building MaxScale on RHEl 7.3nNeeds newer version of CMake - Run the following commands to build and install CMake 
+        Building MaxScale on RHEL 7.3 needs newer version of CMake - Run the following commands to build and install CMake 
         3.3.0 
             cd /<source_root>/
             wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz
@@ -57,13 +57,13 @@ _**General Notes:**_
 
 ### 3. Build and install MaxScale
 
-##  3.1 Get MaxScale source code 
+####  3.1 Get MaxScale source code 
          cd /<source_root>/
          git clone https://github.com/mariadb-corporation/MaxScale.git
          cd MaxScale
          git checkout 2.2
 
-##  3.2 Build and install
+####  3.2 Build and install
 
 *  Only for  RHEL (7.3) & SLES (12,12 SP1,12 SP2)
 
@@ -71,14 +71,14 @@ _**General Notes:**_
        ./configure --without-pcre2-jit
 
 
-##  To build MaxScale run the following command
+   To build MaxScale run the following command
 
-         cmake  -DBUILD_TESTS=Y ..
-         make
-         make install
+        cmake  -DBUILD_TESTS=Y ..
+        make
+        make install
 
-### 4. Execute MaxScale Test Cases	
+###  4. Execute MaxScale Test Cases	
 
-	  ctest
+	   ctest
 
 	
