@@ -36,12 +36,12 @@ _**General Notes:**_
          libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev
 
 * Ubuntu (17.04)	 
-
 	 apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils 
          libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc  librabbitmq-dev valgrind  libsqlite3-dev 
          libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-openssl27 libgnutls28-dev libgcrypt11-dev libdmalloc-dev 
          libdmalloc5 libjemalloc-dev uuid uuid-dev
 	 
+
 ### 2. Build CMake from Source (Only for RHEL 7.3)
  
         Building MaxScale on RHEL 7.3 needs newer version of CMake - Run the following commands to build and install CMake 
