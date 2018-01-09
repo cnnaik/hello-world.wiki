@@ -35,7 +35,8 @@ _**General Notes:**_
          librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-dev libgnutls-openssl27 
          libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev
 
-* Ubuntu (17.04)	 
+* Ubuntu (17.04)
+	 
 	 apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils 
          libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc  librabbitmq-dev valgrind  libsqlite3-dev 
          libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-openssl27 libgnutls28-dev libgcrypt11-dev libdmalloc-dev 
