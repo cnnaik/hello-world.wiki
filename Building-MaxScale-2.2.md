@@ -1,7 +1,7 @@
 # Building MaxScale
 
 The instructions provided below specify the steps to build MaxScale 2.2 on Linux on IBM Z for following ditro:
-* RHEL (7.2,7.3,7.4)
+* RHEL (7.3)
 * SLES (12,12 SP1,12 SP2,12 SP3)
 * Ubuntu (16.04,17.04,17.10)
 
