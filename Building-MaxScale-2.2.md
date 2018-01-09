@@ -19,7 +19,7 @@ _**General Notes:**_
         sqlite3-devel sqlite3 sqlite2-devel sqlite2libsqlite3-0 tcl tcl-devel libuuid-devel libuuid-devel-static 
         libgnutls-openssl-devel libgnutls-devel libgcrypt-devel make ncurses-devel libcurl-devel  mariadb-devel mariadb-
         embedded-devel lua-static.s390 lua-static.s390x pam-devel.s390 pam-devel.s390x pam.s390x lua-devel.s390x lua-
-        static.s390x redhat-lsb.s390x gnutls-devel.s390x
+        static.s390x redhat-lsb.s390x 
 
 *  SLES (12,12 SP1,12 SP2,12 SP3)
 
@@ -63,19 +63,17 @@ _**General Notes:**_
          cd MaxScale
          git checkout 2.2
 
+*  Only for  RHEL (7.3), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,17.04)
+
+         cd /<source_root>/MaxScale/pcre2
+         ./configure --without-pcre2-jit
 ####  3.2 Build and install
 
-*  Only for  RHEL (7.3) & SLES (12,12 SP1,12 SP2)
+####  To build MaxScale run the following command
 
-       cd /<source_root>/MaxScale/pcre2
-       ./configure --without-pcre2-jit
-
-
-####  3.2.1 To build MaxScale run the following command
-
-        cmake  -DBUILD_TESTS=Y ..
-        make
-        make install
+         cmake  -DBUILD_TESTS=Y ..
+         make
+         make install
 
 ###  4. Execute MaxScale Test Cases	
 
