@@ -84,4 +84,4 @@ _**General Notes:**_
 
 ### 4. Execute MaxScale Test Cases         
 
-        ctest
+          ctest
