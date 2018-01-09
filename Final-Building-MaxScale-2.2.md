@@ -13,6 +13,7 @@ _**General Notes:**_
 ### 1. Install the Build Dependencies
 
 * RHEL (7.1)
+
          sudo yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils  
          sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel 
          libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x  
@@ -50,8 +51,8 @@ _**General Notes:**_
 
 ### 2. Build CMake from Source (Only for RHEL 7.1, 7.2, 7.3, 7.4)
 
-        Building MaxScale on RHEL 7.1, 7.2, 7.3 needs newer version of CMake - Run the following commands to build and 
-        install CMake 3.3.0 
+        Building MaxScale on RHEL 7.1, 7.2, 7.3, 7.4 needs newer version of CMake - Run the following commands to build 
+        and install CMake 3.3.0 
             cd /<source_root>/
             wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz
             tar xzf cmake-3.3.0.tar.gz
