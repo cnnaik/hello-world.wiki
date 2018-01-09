@@ -65,17 +65,16 @@ _**General Notes:**_
            git checkout 2.2
 
 * Only for  RHEL (7.3), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,17.04)
-
     cd /<source_root>/MaxScale/pcre2
     ./configure --without-pcre2-jit
 		
 ####   3.2 Build and install
 
-			To build MaxScale run the following command
+		   To build MaxScale run the following command
 
-			cmake  -DBUILD_TESTS=Y ..
-			make
-			make install
+		   cmake  -DBUILD_TESTS=Y ..
+		   make
+		   make install
 
 ### 4. Execute MaxScale Test Cases	
 
