@@ -64,10 +64,9 @@ _**General Notes:**_
            cd MaxScale
            git checkout 2.2
 
-* Only for  RHEL (7.3), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,17.04)
-
-       cd /<source_root>/MaxScale/pcre2
-       ./configure --without-pcre2-jit
+*   Only for  RHEL (7.3), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,17.04)
+		cd /<source_root>/MaxScale/pcre2
+		./configure --without-pcre2-jit
 		
 ####   3.2 Build and install
 
