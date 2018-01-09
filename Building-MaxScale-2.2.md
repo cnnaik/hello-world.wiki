@@ -37,7 +37,7 @@ _**General Notes:**_
 
 * Ubuntu (17.04)
 	 
-	 apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils 
+	     apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils 
          libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc  librabbitmq-dev valgrind  libsqlite3-dev 
          libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-openssl27 libgnutls28-dev libgcrypt11-dev libdmalloc-dev 
          libdmalloc5 libjemalloc-dev uuid uuid-dev
@@ -58,26 +58,27 @@ _**General Notes:**_
 
 ### 3. Build and install MaxScale
 
-####  3.1 Get MaxScale source code 
-         cd /<source_root>/
-         git clone https://github.com/mariadb-corporation/MaxScale.git
-         cd MaxScale
-         git checkout 2.2
+####   3.1 Get MaxScale source code 
+           cd /<source_root>/
+           git clone https://github.com/mariadb-corporation/MaxScale.git
+           cd MaxScale
+           git checkout 2.2
 
 * Only for  RHEL (7.3), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,17.04)
 
-         cd /<source_root>/MaxScale/pcre2
-         ./configure --without-pcre2-jit
-####  3.2 Build and install
+    cd /<source_root>/MaxScale/pcre2
+    ./configure --without-pcre2-jit
+		
+####   3.2 Build and install
 
-         To build MaxScale run the following command
+			To build MaxScale run the following command
 
-         cmake  -DBUILD_TESTS=Y ..
-         make
-         make install
+			cmake  -DBUILD_TESTS=Y ..
+			make
+			make install
 
-###  4. Execute MaxScale Test Cases	
+### 4. Execute MaxScale Test Cases	
 
-	   ctest
+		ctest
 
 	
