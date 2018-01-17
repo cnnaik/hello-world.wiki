@@ -87,9 +87,9 @@ _**General Notes:**_
                                 
 #### 3.2 Build and install
 
-* To build MaxScale run the following command
+    *   To build MaxScale run the following command
 
-            cmake  -DBUILD_TESTS=Y ..
+        cmake  -DBUILD_TESTS=Y ..
 	    make
 	    sudo make install
 
