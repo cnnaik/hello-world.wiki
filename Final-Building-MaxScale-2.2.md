@@ -89,17 +89,17 @@ _**General Notes:**_
 
 * To build MaxScale run the following command
 
-		cmake  -DBUILD_TESTS=Y ..
-		make
-		sudo make install
+            cmake  -DBUILD_TESTS=Y ..
+	    make
+	    sudo make install
 
 ### 4. Execute MaxScale Test Cases         
 
           ctest
 		  
 ### 5. Start MaxScale
-        cp maxscale.conf  /usr/local/share/maxscale/
-        cp maxscale /usr/local/share/maxscale/		 
-        ./postinst
-        ./maxscale start
+          cp maxscale.conf  /usr/local/share/maxscale/
+          cp maxscale /usr/local/share/maxscale/		 
+         ./postinst
+         ./maxscale start
 		
