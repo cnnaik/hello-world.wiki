@@ -75,29 +75,29 @@ _**General Notes:**_
 
 #### 3.1 Get MaxScale source code 
 
-		cd /<source_root>/
-		git clone https://github.com/mariadb-corporation/MaxScale.git
-		cd MaxScale
-		git checkout 2.2
+		 cd /<source_root>/
+		 git clone https://github.com/mariadb-corporation/MaxScale.git
+		 cd MaxScale
+		 git checkout 2.2
 			 
 ##### Only for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04, 17.10) run following command:
 
-		cd /<source_root>/MaxScale/pcre2
-		./configure --without-pcre2-jit
+	  	 cd /<source_root>/MaxScale/pcre2
+		 ./configure --without-pcre2-jit
                                 
 #### 3.2 Build and install
 
-        cmake  -DBUILD_TESTS=Y ..
-	    make
-	    sudo make install
+         cmake  -DBUILD_TESTS=Y ..
+	     make
+	     sudo make install
 
 ### 4. Execute MaxScale Test Cases         
 
-		ctest
+		 ctest
 		  
 ### 5. Start MaxScale
-		cp maxscale.conf  /usr/local/share/maxscale/
-		cp maxscale /usr/local/share/maxscale/		 
-		./postinst
-		./maxscale start
+
+		 cp maxscale.conf  /usr/local/share/maxscale/
+		 ./postinst
+		 ./maxscale start
 		
