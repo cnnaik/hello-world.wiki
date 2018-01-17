@@ -87,9 +87,9 @@ _**General Notes:**_
                                 
 #### 3.2 Build and install
 
-         cmake  -DBUILD_TESTS=Y ..
-	     make
-	     sudo make install
+           cmake  -DBUILD_TESTS=Y ..
+	       make
+	       sudo make install
 
 ### 4. Execute MaxScale Test Cases         
 
