@@ -74,13 +74,13 @@ _**General Notes:**_
 ### 3. Build and install MaxScale
 
     #### 3.1 Get MaxScale source code 
+
              cd /<source_root>/
              git clone https://github.com/mariadb-corporation/MaxScale.git
              cd MaxScale
              git checkout 2.2
-
 			 
-* Only for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04, 17.10)
+#### Only for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04, 17.10)
 
               cd /<source_root>/MaxScale/pcre2
               ./configure --without-pcre2-jit
