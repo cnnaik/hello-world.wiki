@@ -60,7 +60,7 @@ _**General Notes:**_
 		 
 ### 2. Build CMake from Source (Only for RHEL 7.1, 7.2, 7.3, 7.4)
 
-        Building MaxScale on RHEL 7.1, 7.2, 7.3, 7.4 needs newer version of CMake - Run the following commands to build 
+    *  Building MaxScale on RHEL 7.1, 7.2, 7.3, 7.4 needs newer version of CMake - Run the following commands to build 
         and install CMake 3.3.0 
             cd /<source_root>/
             wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz
