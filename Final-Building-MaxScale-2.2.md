@@ -33,7 +33,7 @@ _**General Notes:**_
          sudo zypper install gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libtcmalloc4 
          libvmmalloc1 libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils 
          plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2libsqlite3-0 tcl tcl-devel libuuid-devel libuuid-devel-
-         static libgnutls-openssl-devel libgnutls-devel libgcrypt-devel
+         static libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel
                 
 * Ubuntu (16.04)
 
@@ -96,7 +96,7 @@ _**General Notes:**_
 		 ctest
 		  
 ### 5. Start MaxScale
-
+                 cp maxscale       /usr/local/share/maxscale/
 		 cp maxscale.conf  /usr/local/share/maxscale/
 		 ./postinst
 		 ./maxscale start
