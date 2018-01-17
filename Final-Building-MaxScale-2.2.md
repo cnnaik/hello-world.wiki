@@ -73,7 +73,7 @@ _**General Notes:**_
 
 ### 3. Build and install MaxScale
 
-#### 3.1 Get MaxScale source code 
+    #### 3.1 Get MaxScale source code 
              cd /<source_root>/
              git clone https://github.com/mariadb-corporation/MaxScale.git
              cd MaxScale
