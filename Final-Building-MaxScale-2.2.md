@@ -97,7 +97,7 @@ _**General Notes:**_
 		  
 ### 5. Start MaxScale
 
-         cp maxscale /usr/local/share/maxscale/
+		 cp maxscale /usr/local/share/maxscale/
 		 cp maxscale.conf  /usr/local/share/maxscale/
 		 ./postinst
 		 ./maxscale start
