@@ -64,8 +64,8 @@ _**General Notes:**_
 
 ### 3. Build and install MaxScale
 
-    ####   3.1 Get MaxScale source code 
-           cd /<source_root>/
+    #### 3.1 Get MaxScale source code 
+        cd /<source_root>/
            git clone https://github.com/mariadb-corporation/MaxScale.git
            cd MaxScale
            git checkout 2.2
@@ -75,9 +75,9 @@ _**General Notes:**_
             cd /<source_root>/MaxScale/pcre2
             ./configure --without-pcre2-jit
                                 
-    ####   3.2 Build and install
+    #### 3.2 Build and install
 
-        #####  To build MaxScale run the following command
+        ##### To build MaxScale run the following command
 			   cmake  -DBUILD_TESTS=Y ..
 			   make
 			   make install
