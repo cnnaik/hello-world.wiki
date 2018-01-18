@@ -21,12 +21,19 @@ _**General Notes:**_
 
          sudo ln -s /usr/lib64/libgnutls.so.28 /usr/lib64/libgnutls.so
 
-* RHEL (7.2, 7.3, 7.4)
+* RHEL (7.2, 7.4)
 
          sudo yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils  
          sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel 
          libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x  
          pamdevel.s390x pam.s390x pam-devel.s390 redhat-lsb.s390x gnutls-devel.s390x 
+
+* RHEL (7.3)
+         sudo yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils  
+         sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel 
+         libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x  
+         pamdevel.s390x pam.s390x pam-devel.s390 redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x 
+         pam-devel.s390x
 
 *  SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
