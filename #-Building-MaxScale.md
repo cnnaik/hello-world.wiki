@@ -97,9 +97,9 @@ _**General Notes:**_
                                 
 ####   3.2 Build and install MaxScale
 
-			 cd <source_root>/MaxScale
-			 mkdir build  && cd build
-			 cmake  -DBUILD_TESTS=Y ..
+	     cd <source_root>/MaxScale
+	     mkdir build  && cd build
+	     cmake  -DBUILD_TESTS=Y ..
              make
              sudo make install
 
@@ -113,3 +113,5 @@ _**General Notes:**_
 		 sudo cp maxscale.conf  /usr/local/share/maxscale/
 		 sudo ./postinst
 		 sudo ./maxscale start
+## References:
+https://mariadb.com/kb/en/mariadb-enterprise/mariadb-maxscale-22/
