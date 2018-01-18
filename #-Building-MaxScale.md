@@ -97,11 +97,11 @@ _**General Notes:**_
                                 
 ####   3.2 Build and install MaxScale
 
-	        cd <source_root>/MaxScale
-	        mkdir build  && cd build
-	        cmake  -DBUILD_TESTS=Y ..
-             make
-             sudo make install
+	       cd <source_root>/MaxScale
+	       mkdir build  && cd build
+	       cmake  -DBUILD_TESTS=Y ..
+            make
+            sudo make install
 
 ### 4. Execute MaxScale Test Cases         
 
