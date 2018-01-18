@@ -90,22 +90,23 @@ _**General Notes:**_
 			 int len, file_len;
 
 
-*   Only for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04) run following command:
+*   Only for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04, 17.10) run following command:
 
             cd /<source_root>/MaxScale/pcre2
             ./configure --without-pcre2-jit
                                 
 ####   3.2 Build and install MaxScale
-			cd <source_root>/MaxScale
-			mkdir build  && cd build
 
-           cmake  -DBUILD_TESTS=Y ..
-           make
-           sudo make install
+			 cd <source_root>/MaxScale
+			 mkdir build  && cd build
+
+			 cmake  -DBUILD_TESTS=Y ..
+             make
+             sudo make install
 
 ### 4. Execute MaxScale Test Cases         
 
-          ctest
+         ctest
 
 ### 5. Start MaxScale
 
