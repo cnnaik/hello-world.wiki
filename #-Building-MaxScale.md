@@ -99,7 +99,7 @@ _**General Notes:**_
 
 	        cd <source_root>/MaxScale
 	        mkdir build  && cd build
-	     cmake  -DBUILD_TESTS=Y ..
+	        cmake  -DBUILD_TESTS=Y ..
              make
              sudo make install
 
