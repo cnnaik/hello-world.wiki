@@ -57,8 +57,9 @@ _**General Notes:**_
 
 ### 2. Build CMake from Source (Only for RHEL 7.1, 7.2, 7.3, 7.4)
 
-        Building MaxScale on RHEL 7.1, 7.2, 7.3, 7.4 needs newer version of CMake - Run the following commands to build 
+* Building MaxScale on RHEL 7.1, 7.2, 7.3, 7.4 needs newer version of CMake - Run the following commands to build 
         and install CMake 3.3.0 
+
             cd /<source_root>/
             wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz
             tar xzf cmake-3.3.0.tar.gz
@@ -77,6 +78,7 @@ _**General Notes:**_
            git checkout 2.2
 		   
 *   Only for Ubuntu 17.10 make the following change in file MaxScale/server/modules/routing/binlogrouter/blr_slave.c :
+
 		@@ -1051,7 +1051,7 @@ static int
 		 blr_slave_send_master_status(ROUTER_INSTANCE *router, ROUTER_SLAVE *slave)
 		 {
@@ -88,7 +90,7 @@ _**General Notes:**_
 			 int len, file_len;
 
 
-*   Only for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04)
+*   Only for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04) run following command:
 
             cd /<source_root>/MaxScale/pcre2
             ./configure --without-pcre2-jit
