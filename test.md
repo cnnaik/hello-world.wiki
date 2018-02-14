@@ -199,19 +199,9 @@ _**General Notes:**_
 **4.2** Configure Connector/ODBC DSN	
 
 **4.2.1** Edit odbc.ini file with following configuration
- * For SLES
+_**Note**: Edit /etc/unixODBC/odbc.ini on SLES and /etc/odbcinst.ini on RHEL & Ubuntu.
+
  ```shell
-    sudo vi /etc/unixODBC/odbc.ini
- ```
-* For RHEL & Ubuntu
- ```shell
-* For SLES
-    sudo vi /etc/unixODBC/odbc.ini
- ```
-* For RHEL & Ubuntu
- ```shell
-    sudo vi /etc/odbc.ini 
- ```
 [maodbc_test]
 Driver      = maodbc_test
 DESCRIPTION = MariaDB ODBC Connector Test
@@ -220,17 +210,10 @@ PORT        = 3306
 DATABASE    = test
 UID         = root
 PASSWORD    = rootpass
-
  ```
 **4.2.2** Edit odbcinst.ini file with following configuration
-* For SLES
-```shell
-    sudo vi /etc/unixODBC/odbcinst.ini 
-```
-* For RHEL & Ubuntu
-```shell
-    sudo etc/odbcinst.ini
-```
+_**Note**: Edit /etc/unixODBC/odbcinst.ini  on SLES and etc/odbcinst.ini on RHEL & Ubuntu.
+
 ```shell
 [ODBC]
 # Change to "yes" to turn on tracing
