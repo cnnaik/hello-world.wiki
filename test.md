@@ -80,7 +80,7 @@ _**General Notes:**_
   ``` 
 ### 3. Build and install Connector ODBC
 **3.1** Download MariaDB Connector ODBC source code
-     ```shell
+ ```shell
      cd /<source_root>/
      wget https://github.com/MariaDB/mariadb-connector-odbc/archive/3.0.3.tar.gz
      tar -xvf 3.0.3.tar.gz
