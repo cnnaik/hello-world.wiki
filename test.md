@@ -1,8 +1,8 @@
-# Building MariaDB MaxScale
+# Building MariaDB Connector/ODBC
 
-The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/mariadb-maxscale-22/) version 2.2.1 on Linux on IBM Z for following distributions:
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.0.3 on Linux on IBM Z for following distributions:
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
 
 _**General Notes:**_      
@@ -12,117 +12,196 @@ _**General Notes:**_
 
 ### 1. Install dependencies
 
-* RHEL 7.1
+* RHEL (7.3, 7.4)
    ```
-   sudo yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils slite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x  pam-devel.s390 redhat-lsb.s390x gnutls.s390x valgrind libedit-devel doxygen.s390x 
-		 
-   sudo ln -s /usr/lib64/libgnutls.so.28 /usr/lib64/libgnutls.so
-   ```
-* RHEL (7.2, 7.3, 7.4)
-   ```
-   sudo yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x
+   sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison hostname tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)' unixODBC unixODBC-devel
    ```
    
-*  SLES (12, 12 SP1, 12 SP2, 12 SP3)
+*  SLES (12 SP2, 12 SP3)
    ```
-   sudo zypper install gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel 
+   sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel openssl-devel bison scons glibc-locale unixODBC unixODBC-devel 
    ```
 		
-* Ubuntu 16.04
+* Ubuntu (16.04, 17.10)
    ```
    sudo apt-get update
-   sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc mariadb-client libmariadb2 libmariadbd-dev librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules
+   sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev unixodbc unixodbc-dev
    ```
 
-* Ubuntu 17.10
-   ```
-   sudo apt-get update
-   sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc librabbitmq-dev valgrind libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-openssl27 libgnutls28-dev libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules
-   ```
-### 2. Install CMake 3.3.0 (Only for RHEL 7.1, 7.2, 7.3, 7.4)
+### 2. Build and Install MariaDB
+**2.1** Get MariaDB source
  ```shell
- cd /<source_root>/
- wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz
- tar xzf cmake-3.3.0.tar.gz
- cd cmake-3.3.0
- export CXX=/usr/bin/g++
- ./bootstrap --prefix=/usr
- gmake
- sudo gmake install
- ```        
+      cd /<source_root>/
+      wget https://github.com/MariaDB/server/archive/mariadb-10.2.12.tar.gz
+      tar xzf mariadb-10.2.12.tar.gz
+ ```    
+**2.2** Get MariaDB Connector/C source into `libmariadb` folder     
+ ```shell
+      cd /<source_root>/
+      git clone https://github.com/MariaDB/mariadb-connector-c.git
+      cd mariadb-connector-c
+      git checkout v3.0.3
+      cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.12/libmariadb/
+  ```  
+**2.3** Build and install 
+ ```shell
+      cd /<source_root>/server-mariadb-10.2.12
+      BUILD/autorun.sh 
+      ./configure
+      make
+      sudo make install
+  ```
+**2.4** Create a user and group with name mysql   
+ ```shell
+      sudo useradd mysql
+      sudo groupadd mysql
+  ```  
+**2.5** Give owner permission to the mysql directory   
+ ```shell
+      cd /usr/local/mysql                         
+      sudo chmod -R o+rwx .
+  ``` 
+**2.5** Create database and populate test data into database   
+ ```shell
+      sudo scripts/mysql_install_db --user=mysql
+  ```
+**2.6** Start MySQL server  
+ ```shell
+      sudo cp support-files/mysql.server /etc/init.d/mysql
+      sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
+      sudo bin/mysqladmin version --user=mysql
+      export PATH=$PATH:/usr/local/mysql/bin
+  ``` 
+**2.7** Run tests 
+ ```shell 
+      mysql -u root -e "DROP USER ''@'localhost';"
+      cd /<source_root>/server-mariadb-10.2.12/
+      make test 
+  ``` 
 
-### 3. Build and install MariaDB MaxScale
+**2.2**   
+ ```shell
+  ```  
 
- * Download MariaDB MaxScale source code
-     ```bash
+### 3. Build and install Connector ODBC
+**3.1** Download MariaDB Connector ODBC source code
+     ```shell
      cd /<source_root>/
-     git clone https://github.com/mariadb-corporation/MaxScale.git
-     cd MaxScale
-     git checkout maxscale-2.2.1
-     export CFLAGS=-fsigned-char
+     wget https://github.com/MariaDB/mariadb-connector-odbc/archive/3.0.3.tar.gz
+     tar -xvf 3.0.3.tar.gz
      ```
+**3.2** Edit the source files
+ * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/CMakeLists.txt` to resolve linking error. 
+     ```diff
+     @@ -207,6 +207,14 @@
 
- * Make changes to `/<source_root>/MaxScale/server/modules/authenticator/MySQLAuth/mysql_auth.c`
-     ```diff
-     @@ -418,6 +418,10 @@ mysql_auth_set_client_data(
-                  /* One byte of packet is the length of authentication token */
-                  memcpy(&client_data->auth_token_len,
-                              client_auth_packet + packet_length_used, 1);
-     +            /*swap memory for auth token length to read it in big endian order on bigendian platforms*/
-     +            #if defined(__BIG_ENDIAN) && __BYTE_ORDER == __BIG_ENDIAN
-     +                 client_data->auth_token_len = le32toh(client_data->auth_token_len);
-     +            #endif
-     
-                  if (client_auth_packet_size >
-                      (packet_length_used + client_data->auth_token_len))
+     ENDIF()
+
+     +find_package(ZLIB)
+     +if (ZLIB_FOUND)
+     +     MESSAGE(STATUS "Configuring to build with ZLIB")
+     +     include_directories(${ZLIB_INCLUDE_DIRS})
+     +     ADD_DEFINITIONS(-DHAVE_ZLIB)
+     +     SET(PLATFORM_DEPENDENCIES ${PLATFORM_DEPENDENCIES} ${ZLIB_LIBRARIES})
+     +endif()
+     +
+     IF(WIN32 OR WITH_OPENSSL)
+        IF(WITH_OPENSSL)
+          FIND_PACKAGE(OpenSSL)
+
      ```
- * Make changes to `/<source_root>/MaxScale/server/modules/routing/binlogrouter/blr_slave.c` (Only for **Ubuntu 17.10**)
+ * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_connection.c`.
      ```diff
-     @@ -1051,8 +1051,8 @@ static int
-     blr_slave_send_master_status(ROUTER_INSTANCE *router, ROUTER_SLAVE *slave)
+     @@ -556,7 +556,7 @@
+     MADB_Dsn *Dsn)
      {
-          GWBUF *pkt;
-     -    char file[40];
-     -    char position[40];
-     +    char file[BINLOG_FNAMELEN + 1];
-     +    char position[BINLOG_FNAMELEN + 1];
-          uint8_t *ptr;
-          int len, file_len;
-     
-     @@ -1069,10 +1069,10 @@ blr_slave_send_master_status(ROUTER_INSTANCE *router, ROUTER_SLAVE *slave)
-                                   BLR_TYPE_STRING, 40, 6);
-          blr_slave_send_eof(router, slave, 7);
-     
-     -    sprintf(file, "%s", router->binlog_name);
-     +    snprintf(file, sizeof(file), "%s", router->binlog_name);
-          file_len = strlen(file);
-     
-     -    sprintf(position, "%lu", router->binlog_position);
-     +    snprintf(position, sizeof(position), "%lu", router->binlog_position);
-     
-          len = MYSQL_HEADER_LEN + 1 + file_len + strlen(position) + 1 + 3;
-          if ((pkt = gwbuf_alloc(len)) == NULL)
-     
+     char StmtStr[128];
+     -  unsigned ReportDataTruncation= 1;
+     +  my_bool ReportDataTruncation= 1;
+     unsigned int i;
+     unsigned long client_flags= 0L;
+     my_bool my_reconnect= 1;
+      ```
+   * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_odbc.h`. 
+     ```diff
+     @@ -301,7 +301,7 @@
+     MYSQL_RES                 *metadata;
+     MADB_List                 ListItem;
+     MADB_QUERY                *Tokens;
+     -  SQLSMALLINT               ParamCount;
+     +  SQLINTEGER                ParamCount;
+     enum MADB_DaeType         DataExecutionType;
+     MYSQL_RES                 *DefaultsResult;
+     int                       ArrayOffset;
      ```
+* Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/test/basic.c`. 
+     ```diff
+     @@ -71,7 +71,7 @@
+     {
+        SQLRETURN rc= SQL_SUCCESS;
 
- * Build MariaDB MaxScale  
-     ```bash
-     cd /<source_root>/MaxScale/pcre2
-     ./configure --without-pcre2-jit
-     cd /<source_root>/MaxScale/
-     mkdir build && cd build
-     cmake -DBUILD_TESTS=Y ..
-     make
-     sudo make install
-     ```  
+    -   SQLINTEGER value=3;
+    +   SQLSMALLINT value=3;
+        SQLWCHAR Buffer[20];
 
-### 4. Run Testcases (Optional)         
+        char buffer[128];
+     ```
+* Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/test/param.c`.
+     ```diff
+     @@ -1485,6 +1485,7 @@
+     ODBC_TEST(odbc45)
+     {
+        SQLSMALLINT i;
+     +  SQLCHAR value;
+        SQLLEN      len= 0;
+        SQLCHAR     val[][4]=        {"0",            "1"};//, "4", "-1", "0.5", "z"},
+        SQLWCHAR    valw[][4]=       { { '0', '\0' }, { '1', '\0' }, { '4', '\0' }, { '-', '1', '\0' }, { '0', '.', '5', '\0' }, { 'z', '\0' } };
+@@ -1523,7 +1524,8 @@
+   for (i= 0; i<sizeof(XpctdValue); ++i)
+   {
+     CHECK_STMT_RC(Stmt, SQLFetch(Stmt));
+   - is_num(my_fetch_int(Stmt, 1), XpctdValue[i]);
+   + SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
+   + is_num(value, XpctdValue[i]);
+   }
 
+   CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
+   
+
+**3.3** Build MariaDB Connector ODBC
+*  Only for RHEL (7.2, 7.3)
+ ```shell
+   sudo ln -s /usr/local/mysql/lib/libmysqlclient.a /usr/local/mysql/lib/libmariadbclient.a (RHEL Only)
+   ```
+**3.3.1** Run cmake  
+ ```shell
+*  Only for RHEL & SLES
+   cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1
+   make
+   sudo make install
+  ``` 
+*  Only for Ubuntu
+ ```shell
+   cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1 -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
+   make
+   sudo make install
+  ```  
+
+### 4. Run Testcases       
+**4.1** Setup test enviromnemt for Connector ODBC 
+* Set Password for root user on localhost
 ```shell
- cd /<source_root>/MaxScale/build
- ctest 
+       mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'rootpass';CREATE USER 'root' IDENTIFIED BY 'rootpass';"
+```  
+* Set the environment variables
+```shell
+     export TEST_DRIVER=maodbc_test
+     export TEST_SCHEMA=test
+     export TEST_DSN=maodbc_test
+     export TEST_UID=root
+     export TEST_PASSWORD=rootpass
  ```          
-		  
+* 		  
 ### 5. Start MariaDB MaxScale
  ```shell
  cd /<source_root>/MaxScale/build
