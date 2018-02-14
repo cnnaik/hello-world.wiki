@@ -84,7 +84,7 @@ _**General Notes:**_
      cd /<source_root>/
      wget https://github.com/MariaDB/mariadb-connector-odbc/archive/3.0.3.tar.gz
      tar -xvf 3.0.3.tar.gz
-     ```
+ ```
 **3.2** Edit the source files
  * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/CMakeLists.txt` to resolve linking error. 
      ```diff
