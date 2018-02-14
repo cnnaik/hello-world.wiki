@@ -201,7 +201,12 @@ _**General Notes:**_
      export TEST_UID=root
      export TEST_PASSWORD=rootpass
  ```          
-* 		  
+* Configure a Connector/ODBC DSN	
+_**Note**: 
+
+sudo vi /etc/unixODBC/odbc.ini (SLES)
+sudo vi /etc/odbc.ini (RHEL and Ubuntu)  
+
 ### 5. Start MariaDB MaxScale
  ```shell
  cd /<source_root>/MaxScale/build
