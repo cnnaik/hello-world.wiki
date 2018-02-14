@@ -205,10 +205,9 @@ _**General Notes:**_
  ```
 * For RHEL & Ubuntu
  ```shell
-    sudo vi /etc/odbc.ini 
- ```
 * For SLES
     sudo vi /etc/unixODBC/odbc.ini
+ ```
 * For RHEL & Ubuntu
  ```shell
     sudo vi /etc/odbc.ini 
