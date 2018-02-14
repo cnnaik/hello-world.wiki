@@ -171,13 +171,15 @@ _**General Notes:**_
 **3.3.1** Run cmake  
 *  For RHEL & SLES
  ```shell
+   cd /<source_root>/mariadb-connector-odbc-3.0.3/
    cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1
    make
    sudo make install
   ``` 
 * For Ubuntu
  ```shell
-   cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1 -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
+   cd /<source_root>/mariadb-connector-odbc-3.0.3/
+   cmake -DWITH_OPENSSL=1 -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
    make
    sudo make install
   ```  
