@@ -78,7 +78,7 @@ _**General Notes:**_
       cd /<source_root>/server-mariadb-10.2.12/
       make test 
   ``` 
-### 3. Build and install Connector ODBC
+### 3. Build and install MariaDB Connector ODBC
 **3.1** Download MariaDB Connector ODBC source code
  ```shell
      cd /<source_root>/
@@ -110,12 +110,12 @@ _**General Notes:**_
      @@ -556,7 +556,7 @@
      MADB_Dsn *Dsn)
      {
-     char StmtStr[128];
+        char StmtStr[128];
      -  unsigned ReportDataTruncation= 1;
      +  my_bool ReportDataTruncation= 1;
-     unsigned int i;
-     unsigned long client_flags= 0L;
-     my_bool my_reconnect= 1;
+        unsigned int i;
+        unsigned long client_flags= 0L;
+        my_bool my_reconnect= 1;
       ```
  * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_odbc.h`. 
      ```diff
