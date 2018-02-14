@@ -85,6 +85,7 @@ _**General Notes:**_
 
 ### 3. Build and install Connector ODBC
 **3.1** Download MariaDB Connector ODBC source code
+
      ```shell
      cd /<source_root>/
      wget https://github.com/MariaDB/mariadb-connector-odbc/archive/3.0.3.tar.gz
@@ -122,7 +123,7 @@ _**General Notes:**_
      unsigned long client_flags= 0L;
      my_bool my_reconnect= 1;
       ```
-   * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_odbc.h`. 
+ * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_odbc.h`. 
      ```diff
      @@ -301,7 +301,7 @@
      MYSQL_RES                 *metadata;
@@ -155,19 +156,19 @@ _**General Notes:**_
      +  SQLCHAR value;
         SQLLEN      len= 0;
         SQLCHAR     val[][4]=        {"0",            "1"};//, "4", "-1", "0.5", "z"},
-        SQLWCHAR    valw[][4]=       { { '0', '\0' }, { '1', '\0' }, { '4', '\0' }, { '-', '1', '\0' }, { '0', '.', '5', '\0' }, { 'z', '\0' } };
-@@ -1523,7 +1524,8 @@
-   for (i= 0; i<sizeof(XpctdValue); ++i)
-   {
-     CHECK_STMT_RC(Stmt, SQLFetch(Stmt));
-   - is_num(my_fetch_int(Stmt, 1), XpctdValue[i]);
-   + SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
-   + is_num(value, XpctdValue[i]);
-   }
+        SQLWCHAR    valw[][4]=       { { '0', '\0' }, { '1', '\0' }, { '4', '\0' }, { '-', '1', '\0' }, { '0', '.', '5', 
+        '\0' }, { 'z', '\0' } };
+    @@ -1523,7 +1524,8 @@
+    for (i= 0; i<sizeof(XpctdValue); ++i)
+    {
+      CHECK_STMT_RC(Stmt, SQLFetch(Stmt));
+    - is_num(my_fetch_int(Stmt, 1), XpctdValue[i]);
+    + SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
+    + is_num(value, XpctdValue[i]);
+    }
 
-   CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
+    CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
    
-
 **3.3** Build MariaDB Connector ODBC
 *  Only for RHEL (7.2, 7.3)
  ```shell
@@ -188,8 +189,8 @@ _**General Notes:**_
   ```  
 
 ### 4. Run Testcases       
-**4.1** Setup test enviromnemt for Connector ODBC 
-* Set Password for root user on localhost
+**4.1** Setup test environment for Connector ODBC 
+* Set Password for root user on localhost 
 ```shell
        mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'rootpass';CREATE USER 'root' IDENTIFIED BY 'rootpass';"
 ```  
@@ -201,20 +202,49 @@ _**General Notes:**_
      export TEST_UID=root
      export TEST_PASSWORD=rootpass
  ```          
-* Configure a Connector/ODBC DSN	
-_**Note**: 
-
-sudo vi /etc/unixODBC/odbc.ini (SLES)
-sudo vi /etc/odbc.ini (RHEL and Ubuntu)  
-
-### 5. Start MariaDB MaxScale
+**4.2** Configure Connector/ODBC DSN	
+**4.2.1**Edit odbc.ini file with following configuration
  ```shell
- cd /<source_root>/MaxScale/build
- sudo cp maxscale /usr/local/share/maxscale/
- sudo cp maxscale.conf /usr/local/share/maxscale/
- sudo ./postinst
- sudo /usr/local/bin/maxscale --user=maxscale
+* For SLES
+    sudo vi /etc/unixODBC/odbc.ini
+* For RHEL & Ubuntu
+    sudo vi /etc/odbc.ini 
+
+[maodbc_test]
+Driver      = maodbc_test
+DESCRIPTION = MariaDB ODBC Connector Test
+SERVER      = localhost
+PORT        = 3306
+DATABASE    = test
+UID         = root
+PASSWORD    = rootpass
+# To turn on connectors log(slows execution significantly)
+#OPTIONS     =4
+
+
+ ```
+**4.2.2**Edit odbcinst.ini file with following configuration
+* For SLES
+    sudo vi /etc/unixODBC/odbcinst.ini 
+* For RHEL & Ubuntu
+    sudo etc/odbcinst.ini
+
+[ODBC]
+# Change to "yes" to turn on tracing
+Trace     = no
+TraceFile = /tmp/maodbc_trace.log
+
+[maodbc_test]
+Driver      = /<source_root>/mariadb-connector-odbc-3.0.3/libmaodbc.so
+DESCRIPTION = MariaDB ODBC Connector
+Threading   = 0
+IconvEncoding=UTF16
+
+**4.2.2**Run tests
+ ```shell
+ cd /<source_root>/mariadb-connector-odbc-3.0.3/test
+ ctest
  ```	
 	 
 ## References:
-[MariaDB MaxScale 2.2](https://mariadb.com/kb/en/mariadb-enterprise/mariadb-maxscale-22/) 
+[MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) 
