@@ -72,9 +72,12 @@ _**General Notes:**_
       sudo bin/mysqladmin version --user=mysql
       export PATH=$PATH:/usr/local/mysql/bin
   ``` 
-**2.8** Run tests 
+**2.8** Drop anonymous user before running test cases 
+```shell 
+mysql -u root -e "DROP USER ''@'localhost';"
+  ``` 
+**2.9** Run tests 
  ```shell 
-      mysql -u root -e "DROP USER ''@'localhost';"
       cd /<source_root>/server-mariadb-10.2.12/
       make test 
   ``` 
@@ -164,9 +167,9 @@ _**General Notes:**_
        CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
    
 **3.3** Build MariaDB Connector ODBC
-*  Only for RHEL 
+*  Only for RHEL : Create a soft link to libmysqlclient.a in `/usr/local/mysql/lib/`
  ```bash
-   sudo ln -s /usr/local/mysql/lib/libmysqlclient.a /usr/local/mysql/lib/libmariadbclient.a (RHEL Only)
+   sudo ln -s /usr/local/mysql/lib/libmysqlclient.a /usr/local/mysql/lib/libmariadbclient.a 
    ```
 **3.3.1** Run cmake  
 *  For RHEL & SLES
@@ -216,7 +219,7 @@ PASSWORD    = rootpass
  ```
 **4.2.2** Edit odbcinst.ini file with following configuration
 
-**Note**: Edit /etc/unixODBC/odbcinst.ini  on SLES and etc/odbcinst.ini on RHEL & Ubuntu.
+**Note**: Edit /etc/unixODBC/odbcinst.ini  on SLES and /etc/odbcinst.ini on RHEL & Ubuntu.
 
 ```shell
 [ODBC]
