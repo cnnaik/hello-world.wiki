@@ -198,7 +198,7 @@ _**General Notes:**_
  ```          
 **4.2** Configure Connector/ODBC DSN	
 
-**4.2.1** Edit odbc.ini file with following configuration
+***4.2.1*** Edit odbc.ini file with following configuration
 
 * For SLES
  ```shell
@@ -217,9 +217,6 @@ PORT        = 3306
 DATABASE    = test
 UID         = root
 PASSWORD    = rootpass
-# To turn on connectors log(slows execution significantly)
-#OPTIONS     =4
-
 
  ```
 **4.2.2** Edit odbcinst.ini file with following configuration
