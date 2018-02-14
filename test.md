@@ -214,7 +214,7 @@ PASSWORD    = rootpass
  ```
 **4.2.2** Edit odbcinst.ini file with following configuration
 
-** Note**: Edit /etc/unixODBC/odbcinst.ini  on SLES and etc/odbcinst.ini on RHEL & Ubuntu.
+**Note**: Edit /etc/unixODBC/odbcinst.ini  on SLES and etc/odbcinst.ini on RHEL & Ubuntu.
 
 ```shell
 [ODBC]
