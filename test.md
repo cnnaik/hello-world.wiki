@@ -80,7 +80,6 @@ _**General Notes:**_
   ``` 
 ### 3. Build and install Connector ODBC
 **3.1** Download MariaDB Connector ODBC source code
-
      ```shell
      cd /<source_root>/
      wget https://github.com/MariaDB/mariadb-connector-odbc/archive/3.0.3.tar.gz
@@ -121,14 +120,14 @@ _**General Notes:**_
  * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_odbc.h`. 
      ```diff
      @@ -301,7 +301,7 @@
-     MYSQL_RES                 *metadata;
-     MADB_List                 ListItem;
-     MADB_QUERY                *Tokens;
+        MYSQL_RES                 *metadata;
+        MADB_List                 ListItem;
+        MADB_QUERY                *Tokens;
      -  SQLSMALLINT               ParamCount;
      +  SQLINTEGER                ParamCount;
-     enum MADB_DaeType         DataExecutionType;
-     MYSQL_RES                 *DefaultsResult;
-     int                       ArrayOffset;
+        enum MADB_DaeType         DataExecutionType;
+        MYSQL_RES                 *DefaultsResult;
+        int                       ArrayOffset;
      ```
 * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/test/basic.c`. 
      ```diff
@@ -165,18 +164,18 @@ _**General Notes:**_
     CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
    
 **3.3** Build MariaDB Connector ODBC
-*  Only for RHEL (7.2, 7.3)
- ```shell
+*  Only for RHEL 
+ ```bash
    sudo ln -s /usr/local/mysql/lib/libmysqlclient.a /usr/local/mysql/lib/libmariadbclient.a (RHEL Only)
    ```
 **3.3.1** Run cmake  
+*  For RHEL & SLES
  ```shell
-*  Only for RHEL & SLES
    cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1
    make
    sudo make install
   ``` 
-*  Only for Ubuntu
+* For Ubuntu
  ```shell
    cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1 -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
    make
@@ -187,23 +186,28 @@ _**General Notes:**_
 **4.1** Setup test environment for Connector ODBC 
 * Set Password for root user on localhost 
 ```shell
-       mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'rootpass';CREATE USER 'root' IDENTIFIED BY 'rootpass';"
+   mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'rootpass';CREATE USER 'root' IDENTIFIED BY 'rootpass';"
 ```  
 * Set the environment variables
 ```shell
-     export TEST_DRIVER=maodbc_test
-     export TEST_SCHEMA=test
-     export TEST_DSN=maodbc_test
-     export TEST_UID=root
-     export TEST_PASSWORD=rootpass
+    export TEST_DRIVER=maodbc_test
+    export TEST_SCHEMA=test
+    export TEST_DSN=maodbc_test
+    export TEST_UID=root
+    export TEST_PASSWORD=rootpass
  ```          
 **4.2** Configure Connector/ODBC DSN	
-**4.2.1**Edit odbc.ini file with following configuration
- ```shell
+
+**4.2.1** Edit odbc.ini file with following configuration
+
 * For SLES
+ ```shell
     sudo vi /etc/unixODBC/odbc.ini
+ ```
 * For RHEL & Ubuntu
+ ```shell
     sudo vi /etc/odbc.ini 
+ ```
 
 [maodbc_test]
 Driver      = maodbc_test
@@ -218,12 +222,16 @@ PASSWORD    = rootpass
 
 
  ```
-**4.2.2**Edit odbcinst.ini file with following configuration
+**4.2.2** Edit odbcinst.ini file with following configuration
 * For SLES
+```shell
     sudo vi /etc/unixODBC/odbcinst.ini 
+```
 * For RHEL & Ubuntu
+```shell
     sudo etc/odbcinst.ini
-
+```
+```shell
 [ODBC]
 # Change to "yes" to turn on tracing
 Trace     = no
@@ -234,7 +242,7 @@ Driver      = /<source_root>/mariadb-connector-odbc-3.0.3/libmaodbc.so
 DESCRIPTION = MariaDB ODBC Connector
 Threading   = 0
 IconvEncoding=UTF16
-
+```
 **4.2.2**Run tests
  ```shell
  cd /<source_root>/mariadb-connector-odbc-3.0.3/test
