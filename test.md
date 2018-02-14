@@ -199,8 +199,7 @@ _**General Notes:**_
 **4.2** Configure Connector/ODBC DSN	
 
 **4.2.1** Edit odbc.ini file with following configuration
-
-* For SLES
+ * For SLES
  ```shell
     sudo vi /etc/unixODBC/odbc.ini
  ```
@@ -208,7 +207,12 @@ _**General Notes:**_
  ```shell
     sudo vi /etc/odbc.ini 
  ```
-
+* For SLES
+    sudo vi /etc/unixODBC/odbc.ini
+* For RHEL & Ubuntu
+ ```shell
+    sudo vi /etc/odbc.ini 
+ ```
 [maodbc_test]
 Driver      = maodbc_test
 DESCRIPTION = MariaDB ODBC Connector Test
@@ -240,7 +244,7 @@ DESCRIPTION = MariaDB ODBC Connector
 Threading   = 0
 IconvEncoding=UTF16
 ```
-**4.2.2**Run tests
+**4.2.3** Run tests
  ```shell
  cd /<source_root>/mariadb-connector-odbc-3.0.3/test
  ctest
