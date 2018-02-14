@@ -61,28 +61,23 @@ _**General Notes:**_
       cd /usr/local/mysql                         
       sudo chmod -R o+rwx .
   ``` 
-**2.5** Create database and populate test data into database   
+**2.6** Create database and populate test data into database   
  ```shell
       sudo scripts/mysql_install_db --user=mysql
   ```
-**2.6** Start MySQL server  
+**2.7** Start MySQL server  
  ```shell
       sudo cp support-files/mysql.server /etc/init.d/mysql
       sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
       sudo bin/mysqladmin version --user=mysql
       export PATH=$PATH:/usr/local/mysql/bin
   ``` 
-**2.7** Run tests 
+**2.8** Run tests 
  ```shell 
       mysql -u root -e "DROP USER ''@'localhost';"
       cd /<source_root>/server-mariadb-10.2.12/
       make test 
   ``` 
-
-**2.2**   
- ```shell
-  ```  
-
 ### 3. Build and install Connector ODBC
 **3.1** Download MariaDB Connector ODBC source code
 
