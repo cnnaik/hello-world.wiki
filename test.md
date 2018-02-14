@@ -198,7 +198,7 @@ _**General Notes:**_
  ```          
 **4.2** Configure Connector/ODBC DSN	
 
-***4.2.1*** Edit odbc.ini file with following configuration
+**4.2.1** Edit odbc.ini file with following configuration
 
 * For SLES
  ```shell
