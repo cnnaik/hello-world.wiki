@@ -74,7 +74,7 @@ _**General Notes:**_
   ``` 
 **2.8** Drop anonymous user before running test cases 
 ```shell 
-mysql -u root -e "DROP USER ''@'localhost';"
+      mysql -u root -e "DROP USER ''@'localhost';"
   ``` 
 **2.9** Run tests 
  ```shell 
