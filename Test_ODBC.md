@@ -34,13 +34,13 @@ _**General Notes:**_
    ```
 
 ### 2. Build and Install MariaDB
-**2.1** Get MariaDB source
+* Get MariaDB source
  ```shell
       cd /<source_root>/
       wget https://github.com/MariaDB/server/archive/mariadb-10.2.12.tar.gz
       tar xzf mariadb-10.2.12.tar.gz
  ```    
-**2.2** Get MariaDB Connector/C source into `libmariadb` folder     
+* Copy MariaDB Connector/C source into `libmariadb` folder     
  ```shell
       cd /<source_root>/
       git clone https://github.com/MariaDB/mariadb-connector-c.git
@@ -48,7 +48,7 @@ _**General Notes:**_
       git checkout v3.0.3
       cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.12/libmariadb/
   ```  
-**2.3** Build and install 
+* Build and install MariaDB
  ```shell
       cd /<source_root>/server-mariadb-10.2.12
       BUILD/autorun.sh 
@@ -56,32 +56,32 @@ _**General Notes:**_
       make
       sudo make install
   ```
-**2.4** Create a user and group with name mysql   
+* Create a user and group with name mysql   
  ```shell
       sudo useradd mysql
       sudo groupadd mysql
   ```  
-**2.5** Give owner permission to the mysql directory   
+* Give owner permission to the mysql directory   
  ```shell
       cd /usr/local/mysql                         
       sudo chmod -R o+rwx .
   ``` 
-**2.6** Create database and populate test data into database   
+* Create database and populate test data into database   
  ```shell
       sudo scripts/mysql_install_db --user=mysql
   ```
-**2.7** Start MySQL server  
+* Start MySQL server  
  ```shell
       sudo cp support-files/mysql.server /etc/init.d/mysql
       sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
       sudo bin/mysqladmin version --user=mysql
       export PATH=$PATH:/usr/local/mysql/bin
   ``` 
-**2.8** Drop anonymous user before running test cases 
+* Drop anonymous user before running test cases 
 ```shell 
       mysql -u root -e "DROP USER ''@'localhost';"
   ``` 
-**2.9** Run tests 
+* Run tests 
  ```shell 
       cd /<source_root>/server-mariadb-10.2.12/
       make test 
@@ -104,14 +104,13 @@ _**General Notes:**_
 
   
 ### 4. Build and install MariaDB Connector ODBC
-**4.1** Download MariaDB Connector ODBC source code
+* Download MariaDB Connector ODBC source code
  ```shell
      cd /<source_root>/
      wget https://github.com/MariaDB/mariadb-connector-odbc/archive/3.0.3.tar.gz
      tar -xvf 3.0.3.tar.gz
  ```
-**4.2** Edit the source files
- * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/CMakeLists.txt` to resolve linking error. 
+* Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/CMakeLists.txt` to resolve linking error. 
      ```diff
      @@ -207,6 +207,14 @@
 
@@ -130,7 +129,7 @@ _**General Notes:**_
           FIND_PACKAGE(OpenSSL)
 
      ```
- * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_connection.c`.
+* Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_connection.c`.
      ```diff
      @@ -556,7 +556,7 @@
      MADB_Dsn *Dsn)
@@ -142,7 +141,7 @@ _**General Notes:**_
         unsigned long client_flags= 0L;
         my_bool my_reconnect= 1;
       ```
- * Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_odbc.h`. 
+* Make changes to `/<source_root>/mariadb-connector-odbc-3.0.3/ma_odbc.h`. 
      ```diff
      @@ -301,7 +301,7 @@
         MYSQL_RES                 *metadata;
@@ -188,29 +187,29 @@ _**General Notes:**_
 
        CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
    
-**4.3** Build MariaDB Connector ODBC
-*  Only for RHEL : Create a soft link to libmysqlclient.a in `/usr/local/mysql/lib/`
+
+* Create a soft link (Only for RHEL)
  ```bash
    sudo ln -s /usr/local/mysql/lib/libmysqlclient.a /usr/local/mysql/lib/libmariadbclient.a 
    ```
-**4.3.1** Run cmake  
-*  For RHEL & SLES
+* Run cmake  
+   *  For RHEL & SLES
  ```shell
-   cd /<source_root>/mariadb-connector-odbc-3.0.3/
-   cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1
-   make
-   sudo make install
+      cd /<source_root>/mariadb-connector-odbc-3.0.3/
+      cmake ../mariadb-connector-odbc-3.0.3/ -DWITH_OPENSSL=1
+      make
+      sudo make install
   ``` 
-* For Ubuntu
+   * For Ubuntu
  ```shell
-   cd /<source_root>/mariadb-connector-odbc-3.0.3/
-   cmake -DWITH_OPENSSL=1 -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
-   make
-   sudo make install
+     cd /<source_root>/mariadb-connector-odbc-3.0.3/
+     cmake -DWITH_OPENSSL=1 -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
+     make
+     sudo make install
   ```  
 
 ### 5. Run Test cases       
-**5.1** Setup test environment for Connector ODBC 
+* Setup test environment for Connector ODBC 
 * Set Password for root user on localhost 
 ```shell
    mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'rootpass';CREATE USER 'root' IDENTIFIED BY 'rootpass';"
@@ -223,9 +222,7 @@ _**General Notes:**_
     export TEST_UID=root
     export TEST_PASSWORD=rootpass
  ```          
-**5.2** Configure Connector/ODBC DSN	
-
-**5.2.1** Edit odbc.ini file with following configuration
+* Edit odbc.ini file with following configuration
 
 **Note**: Edit `/etc/unixODBC/odbc.ini` on SLES, `/etc/odbc.ini` on Ubuntu 17.10 and `/usr/local/etc/odbc.ini` on Ubuntu 16.04 & RHEL
 
@@ -239,7 +236,7 @@ DATABASE    = test
 UID         = root
 PASSWORD    = rootpass
  ```
-**5.2.2** Edit odbcinst.ini file with following configuration
+* Edit odbcinst.ini file with following configuration
 
 **Note**: Edit `/etc/unixODBC/odbcinst.ini` on SLES, `/etc/odbcinst.ini` on Ubuntu 17.10 and `/usr/local/etc/odbcinst.ini` on Ubuntu 16.04 & RHEL.
 
