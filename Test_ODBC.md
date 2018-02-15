@@ -179,9 +179,9 @@ _**General Notes:**_
        for (i= 0; i<sizeof(XpctdValue); ++i)
        {
          CHECK_STMT_RC(Stmt, SQLFetch(Stmt));
-     -    is_num(my_fetch_int(Stmt, 1), XpctdValue[i]);
-     +    SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
-     +    is_num(value, XpctdValue[i]);
+     -   is_num(my_fetch_int(Stmt, 1), XpctdValue[i]);
+     +   SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
+     +   is_num(value, XpctdValue[i]);
        }
 
        CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
