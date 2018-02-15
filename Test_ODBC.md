@@ -14,7 +14,7 @@ _**General Notes:**_
 
 * RHEL (7.3, 7.4)
    ```
-   sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison hostname tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)' unixODBC unixODBC-devel
+   sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison hostname tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)' 
    ```
    
 *  SLES (12 SP2, 12 SP3)
@@ -22,7 +22,12 @@ _**General Notes:**_
    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel openssl-devel bison scons glibc-locale unixODBC unixODBC-devel 
    ```
 		
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04)
+ ```
+   sudo apt-get update
+   sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev
+   ```
+* Ubuntu (17.10)
    ```
    sudo apt-get update
    sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev unixodbc unixodbc-dev
@@ -153,8 +158,8 @@ _**General Notes:**_
      {
         SQLRETURN rc= SQL_SUCCESS;
 
-    -   SQLINTEGER value=3;
-    +   SQLSMALLINT value=3;
+     -  SQLINTEGER value=3;
+     +  SQLSMALLINT value=3;
         SQLWCHAR Buffer[20];
 
         char buffer[128];
@@ -220,7 +225,7 @@ _**General Notes:**_
 
 **5.2.1** Edit odbc.ini file with following configuration
 
-**Note**: Edit `/etc/unixODBC/odbc.ini` on SLES, `/etc/odbcinst.ini` on Ubuntu 17.10 and '/usr/local/etc/odbc.ini' on Ubuntu 16.04 & RHEL
+**Note**: Edit `/etc/unixODBC/odbc.ini` on SLES, `/etc/odbc.ini` on Ubuntu 17.10 and `/usr/local/etc/odbc.ini` on Ubuntu 16.04 & RHEL
 
  ```shell
 [maodbc_test]
@@ -234,7 +239,7 @@ PASSWORD    = rootpass
  ```
 **5.2.2** Edit odbcinst.ini file with following configuration
 
-**Note**: Edit `/etc/unixODBC/odbcinst.ini`  on SLES, `/etc/odbcinst.ini` on Ubuntu 17.10 and '/usr/local/etc/odbcinst.ini' on Ubuntu 16.04 & RHEL.
+**Note**: Edit `/etc/unixODBC/odbcinst.ini` on SLES, `/etc/odbcinst.ini` on Ubuntu 17.10 and `/usr/local/etc/odbcinst.ini` on Ubuntu 16.04 & RHEL.
 
 ```shell
 [ODBC]
