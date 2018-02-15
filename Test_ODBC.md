@@ -23,7 +23,7 @@ _**General Notes:**_
    ```
 		
 * Ubuntu (16.04)
- ```
+   ```
    sudo apt-get update
    sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev
    ```
