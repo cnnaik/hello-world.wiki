@@ -88,6 +88,8 @@ _**General Notes:**_
   ``` 
   
 ### 3. Build unixODBC 2.3.4 from source (Only for Ubuntu 16.04 & RHEL 7.3, 7.4)
+**Note**: Atleast unixODBC 2.3.4 is needed which is not present in repo of Ubuntu 16.04 and RHEL
+
 ````shell
     cd /<source_root>/
     wget ftp://ftp.unixodbc.org/pub/unixODBC/unixODBC-2.3.4.tar.gz
@@ -207,7 +209,7 @@ _**General Notes:**_
    sudo make install
   ```  
 
-### 5. Run Testcases       
+### 5. Run Test cases       
 **5.1** Setup test environment for Connector ODBC 
 * Set Password for root user on localhost 
 ```shell
