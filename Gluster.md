@@ -186,7 +186,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   function build_dirs () {
   ```
 
-* Make Changes to the file /<source_root>/glusterfs/tests/basic/tier/frequency-counters.t
+* Make Changes to the file /<source_root>/glusterfs/tests/basic/tier/frequency-counters.t (**Only for Ubuntu 17.10**)
   ```diff
   @@ -7,7 +7,7 @@
   NUM_BRICKS=3
