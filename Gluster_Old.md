@@ -22,16 +22,10 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc bc
   ```
 
-* SLES (12 SP2)
+* SLES (12 SP2, 12 SP3)
   ```bash
   zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
   ```
-
-* SLES (12 SP3)
-  ```bash
-  zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel ilbxml12 sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
-  ```
-
 * Ubuntu (16.04, 17.10)
   ```bash
   apt-get update
@@ -101,9 +95,13 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
       ```bash
       apt-get install gettext libblkid-dev uuid-dev
       ```
-    * For RHEL
+    * For RHEL 
       ```bash
       yum install gettext libblkid-devel.s390x uuid-devel.s390x 
+      ```
+    * For SLES
+      ```bash
+      zypper install gettext libblkid-devel.s390x uuid-devel.s390x 
       ```
   * Build xfsprogs 
     ```bash
@@ -192,8 +190,9 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   NUM_BRICKS=3
   -DEMOTE_FREQ=10
   -PROMOTE_FREQ=10
-  -PROMOTE_FREQ=10
-  +PROMOTE_FREQ=25
+  +DEMOTE_FREQ=35
+  +PROMOTE_FREQ=35
+
   NUM_FILES=5
   TEST_DIR=test
   ```
@@ -204,7 +203,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   ```
 
 _**Note:**_
-
+* _If weighted-rebalance.t test case fails, reduce the number of files in the test 'NFILES' from 1000 to 700._
 * _If  any of the tests fail with error volume create: patchy: failed: Host <hostname> is not in 'Peer in Cluster' state,_
   _make changes to file /etc/hosts by copying the host details entry that is present in the beginning to the section IPv6 capable hosts and_
   _replace 0.0.0.0 with the IP address of the host. It should be similar to : 0.0.0.0 <hostname>.xyz.com hostname_
