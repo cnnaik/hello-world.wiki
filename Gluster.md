@@ -22,9 +22,14 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc bc
   ```
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP2)
   ```bash
   zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
+  ```
+
+* SLES (12 SP3)
+  ```bash
+  zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel ilbxml12 sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
   ```
 
 * Ubuntu (16.04, 17.10)
