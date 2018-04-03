@@ -188,9 +188,10 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
 
 * Make Changes to the file /<source_root>/glusterfs/tests/basic/tier/frequency-counters.t 
   ```diff
-  @@ -7,7 +7,7 @@
+  @@ -6,8 +6,8 @@
   NUM_BRICKS=3
-  DEMOTE_FREQ=10
+  -DEMOTE_FREQ=10
+  -PROMOTE_FREQ=10
   -PROMOTE_FREQ=10
   +PROMOTE_FREQ=25
   NUM_FILES=5
