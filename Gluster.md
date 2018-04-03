@@ -205,9 +205,8 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
 _**Note:**_
 
 * _If  any of the tests fail with error volume create: patchy: failed: Host <hostname> is not in 'Peer in Cluster' state,_
-   _in file /etc/hosts copy the host details entry that is present in the beginning to the section IPv6 capable hosts and _
-   _replace 0.0.0.0 with the IP address of the host. It should be similar to :_
-   _0.0.0.0 <hostname>.xyz.com   <hostname>_
+  _make changes to file /etc/hosts by copying the host details entry that is present in the beginning to the section IPv6 capable hosts and_
+  _replace 0.0.0.0 with the IP address of the host. It should be similar to : 0.0.0.0 <hostname>.xyz.com hostname_
 
 * _If you want to use the kernel NFS server or client on a Gluster storage server, make sure to disable the Gluster NFS server:_
   ```bash
