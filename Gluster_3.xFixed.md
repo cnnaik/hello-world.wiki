@@ -213,7 +213,7 @@ _**Note:**_
 * _If  any of the tests fail with error volume create: patchy: failed: Host <hostname> is not in 'Peer in Cluster' state,_
   _make changes to file /etc/hosts by copying the host details entry that is present in the beginning to the section IPv6 capable hosts and_
   _replace 0.0.0.0 with the IP address of the host. It should be similar to : 0.0.0.0 <hostname>.xyz.com hostname_
-* _Weighted-rebalance.t test case failure is seen on Ubuntu/SLES distributions. The test passes if the number of files to be rebalanced `NFILES` in the test is changed from 1000 to <=700_
+* _Weighted-rebalance.t test case failure is seen on Ubuntu/SLES distributions. The test passes if the number of files to be rebalanced `NFILES` in the test, is changed from 1000 to <=700_
 * _If you want to use the kernel NFS server or client on a Gluster storage server, make sure to disable the Gluster NFS server:_
   ```bash
   gluster volume set <VOLUME> nfs.disable true
