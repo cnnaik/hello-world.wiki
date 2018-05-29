@@ -69,7 +69,7 @@ The instructions provided below specify the steps to build GlusterFS 4.0.1 on Li
   cd /<source_root>/
   git clone https://github.com/gluster/glusterfs
   cd glusterfs
-  git checkout v4.0.1
+  git checkout v4.0.2
   ./autogen.sh
   ./configure --enable-gnfs			# for RHEL and Ubuntu
   ./configure --enable-gnfs --disable-events	# for SLES
