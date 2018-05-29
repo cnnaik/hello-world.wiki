@@ -2,7 +2,7 @@
 
 Below versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 - `3.7.6`
-* Ubuntu 18.04 - `3.11.2`
+* Ubuntu 18.04 - `3.13.2`
 
 The instructions provided below specify the steps to build GlusterFS 4.0.2 on Linux on IBM Z for following distributions:
 * RHEL (7.3, 7.4, 7.5)
