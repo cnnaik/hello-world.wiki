@@ -1,12 +1,12 @@
 # Building Jenkins
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
-* Ubuntu (16.04, 18.04) have `2.107.3`
+* Ubuntu (16.04, 18.04) have `2.121.2`
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-The binary for Jenkins latest version is available and can be downloaded from [here](https://jenkins.io/download/). Below dependencies need to be installed to use generic [war](http://mirrors.jenkins.io/war/latest/jenkins.war) package.
+The binary for Jenkins latest version is available and can be downloaded from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
 *	RHEL 6.9
 	
