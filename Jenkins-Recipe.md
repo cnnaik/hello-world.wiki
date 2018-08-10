@@ -6,9 +6,7 @@ Below versions of Jenkins are available in respective distributions at the time 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-The binary for Jenkins latest version is available and can be downloaded from [here](https://jenkins.io/download/). 
-
-Below dependencies need to be installed to use generic [war](http://mirrors.jenkins.io/war/latest/jenkins.war) package.
+The binary for Jenkins latest version is available and can be downloaded from [here](https://jenkins.io/download/). Below dependencies need to be installed to use generic [war](http://mirrors.jenkins.io/war/latest/jenkins.war) package.
 
 *	RHEL 6.9
 	
@@ -76,13 +74,13 @@ Below dependencies need to be installed to use generic [war](http://mirrors.jenk
 	```
 
 		
-* ### Set environment variables
+* #### Set environment variables
 	```
     export JAVA_HOME=<path to Java installation directory> 
     export PATH=$JAVA_HOME/bin:$PATH
 	```
 
-* ### Start Jenkins server
+* #### Start Jenkins server
 	```
     java -jar jenkins.war	
 	```
