@@ -39,7 +39,7 @@ Below dependencies need to be installed to use generic [war](http://mirrors.jenk
 	
 	* With IBM SDK 
 		``` 
-		sudo zypper install -y tar wget awk dejavu wget-openssl1
+		sudo zypper install -y tar wget dejavu wget-openssl1
 
 		```
         
@@ -51,19 +51,19 @@ Below dependencies need to be installed to use generic [war](http://mirrors.jenk
 	* With IBM SDK 
 	
 		```
-		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget awk tar dejavu-fonts 
+		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget tar dejavu-fonts 
 		```
 		
 	* WIth OpenJDK 
 	
 		```
-		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget awk tar dejavu-fonts 
+		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget tar dejavu-fonts 
 		```
 		
 	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
 	
 		```
-		sudo zypper install -y curl tar awk wget tar dejavu-fonts 
+		sudo zypper install -y curl tar wget tar dejavu-fonts 
 		```	
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
@@ -75,15 +75,18 @@ Below dependencies need to be installed to use generic [war](http://mirrors.jenk
 	```
 
 		
-#### Set JAVA_HOME
+* ### Set environment variables
+	```
+    export JAVA_HOME=<path to Java installation directory> 
+    export PATH=$JAVA_HOME/bin:$PATH
+	```
 
-	export JAVA_HOME=<path to Java installation directory>
-	export PATH=$JAVA_HOME/bin:$PATH
+* ### Start Jenkins server
+	```
+    java -jar jenkins.war	
+	```
+	
 
-
-##### 2.2.2) Start Jenkins server
-
-	java -jar jenkins.war
 **_Note:_** _Open http://<ip_address>:8080 in your browser to access Web UI._	
 
 		   
