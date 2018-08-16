@@ -33,7 +33,7 @@ _**General Notes:**_
    ```shell
     sudo apt-get update 
     sudo apt-get install -y git make wget golang-1.10
-   `
+   ```
 
 * Install Go (RHEL, SLES, Ubuntu 16.04 Only)
 
@@ -70,7 +70,7 @@ _**General Notes:**_
 #### 2.3) Build and Install Jaeger
    
    ```shell 
-      glide install
+         glide install
    ```
    
 ## Step 3: Testing (Optional)
@@ -90,9 +90,7 @@ _**General Notes:**_
                 ./vendor/github.com/grpc-ecosystem/grpc-gateway/protoc-gen-grpc-gateway \
                 ./vendor/github.com/grpc-ecosystem/grpc-gateway/protoc-gen-swagger
                 # ./vendor/github.com/mwitkow/go-proto-validators/protoc-gen-govalidators \
--               # ./vendor/github.com/rakyll/statik
-\ No newline at end of file
-+               # ./vendor/github.com/rakyll/statik
+                # ./vendor/github.com/rakyll/statik
    ```
 #### 3.2) Run Tests
  ```shell                
