@@ -10,7 +10,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## Step 1: Building and Installing Jaeger
+## Step 1: Install dependencies
 
 #### 1.1) Install dependencies  
 
@@ -25,20 +25,35 @@ _**General Notes:**_
     sudo zypper install -y git make wget
    ```
 
-* Ubunutu (16.04, 18.04)
+* Ubuntu (16.04)
    ```shell
     sudo apt-get update && sudo apt-get install -y git make  wget
    ```
+* Ubuntu (18.04)
+   ```shell
+    sudo apt-get update 
+    sudo apt-get install -y git make wget golang-1.10
+   `
 
-* Install Go 
+* Install Go (RHEL, SLES, Ubuntu 16.04 Only)
 
   Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. 
 		
-#### 1.2) Clone the latest stable Jaeger 1.6.0 GitHub source tree:
+#### 1.2) Set Environment variables
+
+  ```shell
+      export GOPATH=/<source_root>/
+      export PATH=$GOPATH/bin:$PATH                     
+      export PATH=/usr/lib/go-1.10/bin:$PATH:  ### for Ubuntu 18.04 only
+  ```
+ 
+## Step 2: Download, build and configure
+
+#### 2.1) Clone the latest stable Jaeger 1.6.0 GitHub source tree:
 
  ```shell
        cd /<source_root>/
-       export GOPATH=`pwd`
+       `
        mkdir -p $GOPATH/src/github.com/jaegertracing
        cd $GOPATH/src/github.com/jaegertracing
        git clone https://github.com/jaegertracing/jaeger.git
@@ -46,17 +61,13 @@ _**General Notes:**_
        git checkout v1.6.0
 
  ```
- 
-#### 1.3) Install glide and get Jaeger modules:
+#### 2.2) Install glide and get Jaeger modules:
  ```shell
-       export PATH=$GOPATH/bin:$PATH
        make install-glide
        git submodule update --init --recursive
  ```
- 
-## Step 2: Installation
 
-#### 2.1) Run this command
+#### 2.3) Build and Install Jaeger
    
    ```shell 
       glide install
@@ -83,7 +94,7 @@ _**General Notes:**_
 \ No newline at end of file
 +               # ./vendor/github.com/rakyll/statik
    ```
-#### 3.2) Modify Makefile 
+#### 3.2) Run Tests
  ```shell                
        make tests 
  ```
