@@ -120,7 +120,7 @@ _**General Notes:**_
        go run -tags ui ./cmd/standalone/main.go &
  ```
 
-#### 4.2) Run HotROD Sample application
+#### 4.2) Run HotR.O.D. Sample application
  ```shell
       cd examples/hotrod
       go run ./main.go all &
@@ -129,7 +129,7 @@ _**General Notes:**_
 #### 4.3) Access Jaeger UI on browser
 
 * Open ```http://<ip_address>:16686``` in your browser to access Jaeger UI.  
-* Open ```http://<ip_address>:8080``` in your browser to access HotROD application UI.  
+* Open ```http://<ip_address>:8080``` in your browser to access HotR.O.D. application UI.  
 
 
 ## References
