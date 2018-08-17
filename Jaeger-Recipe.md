@@ -1,4 +1,4 @@
-## Building jaeger
+## Building Jaeger
 
 The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.6.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.3, 7.4, 7.5)
