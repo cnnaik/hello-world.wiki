@@ -5,13 +5,11 @@ The instructions provided below specify the steps to build Apache Ignite version
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
-The binary for Apache Ignite version 2.7.0 can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). 
-
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-
+Apache Ignite version 2.7.0 binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). 
  
 ### Step 1: Install Java
 
