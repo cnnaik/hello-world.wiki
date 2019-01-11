@@ -1,6 +1,6 @@
 # Building Apache Ignite 
 
-The instructions provided below specify the steps to build Apache Ignite version 2.7.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to start Apache Ignite on Linux on IBM Z for the following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
@@ -9,7 +9,7 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._     
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Apache Ignite version 2.7.0 binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). 
+Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). 
  
 ### Step 1: Install Java
 
@@ -43,11 +43,11 @@ export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
 sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /lib64/libstdc++.so.6 
   ```
 
-### Step 3: Start the server  
-To start the server, unzip binary to `/<source_root>/` and follow steps given below.   
+### Step 3: Start a node
+To start an Ignite node, unzip binary to `/<source_root>/` and follow the steps given below.   
   ```sh
-  export IGNITE_HOME=/<source_root>/apache-ignite-2.7.0-bin
-  cd /<source_root>/apache-ignite-2.7.0-bin   
+  export IGNITE_HOME=/<source_root>/<apache_ignite_binary_folder>
+  cd /<source_root>/<apache_ignite_binary_folder>
   bin/ignite.sh  
   ```
 
