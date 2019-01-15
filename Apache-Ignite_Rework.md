@@ -1,15 +1,12 @@
 # Building Apache Ignite 
 
-The instructions provided below specify the steps to start Apache Ignite on Linux on IBM Z for the following distributions:
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
-* Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to start Apache Ignite on Linux on IBM Z.  
+Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). 
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). 
  
 ### Step 1: Install Java
 
