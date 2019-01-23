@@ -4,14 +4,15 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._     
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). 
+Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). Following are the dependencies to be installed. 
  
-### Step 1: Install Java
+
+####  1. Install Java
 
   * Download and install AdoptOpenJDK 8 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux)  
       _**Note:** At the time of creation of these build instructions Apache Ignite was verified with AdoptOpenJDK version (build 1.8.0_192-b12_openj9) ._
 
-### Step 2: Build and install gcc 6.3.0 (for RHEL only)
+####  2. Build and install gcc 6.3.0 (for RHEL only)
   ```sh
   cd /<source_root>/
   sudo yum install -y wget tar make flex gcc gcc-c++ gcc-devel.s390 binutils-devel bzip2
@@ -38,7 +39,7 @@ export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
 sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /lib64/libstdc++.so.6 
   ```
 
-### Step 3: Start a node
+#### 3. Start a node
 To start an Ignite node, unzip binary to `/<source_root>/` and follow the steps given below.   
   ```sh
   export IGNITE_HOME=/<source_root>/<apache_ignite_binary_folder>
