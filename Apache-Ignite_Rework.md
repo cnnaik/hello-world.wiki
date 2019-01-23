@@ -8,7 +8,6 @@ Apache Ignite binaries are available and can be downloaded from [here](https://i
  
 
 ####  1. Install Java
-
   * Download and install AdoptOpenJDK 8 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux)  
       _**Note:** At the time of creation of these build instructions Apache Ignite was verified with AdoptOpenJDK version (build 1.8.0_192-b12_openj9) ._
 
