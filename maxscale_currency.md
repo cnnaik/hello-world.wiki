@@ -18,7 +18,7 @@ _**General Notes:**_
    
 *  SLES 12 SP3
    ```
-   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl 
+   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
    ```
 
 *  SLES 15
@@ -149,7 +149,25 @@ _**General Notes:**_
      ```
      _**Note:** Docker installation is optional. It's only required by the test_rest_api and test_maxctrl targets.Click [here](https://jira.mariadb.org/browse/MXS-2204) for details._
 
+ * Create a patch file patch_maxctrl_build.diff with the following contents:
+      ```diff
+      --- maxctrl/build_old.sh        2019-01-29 10:10:33.597054876 +0000
+      +++ maxctrl/build.sh    2019-01-29 10:12:55.357054876 +0000
+      @@ -19,4 +19,4 @@
+
+       npm install
+       npm install pkg@4.3.4
+      -node_modules/pkg/lib-es5/bin.js -t node6-linux-x64 .
+      +node_modules/pkg/lib-es5/bin.js -t node6-linux-s390x .   
+      ```
+
+      Apply patch using command mention below:
+      ```
+      patch maxctrl/build.sh < patch_maxctrl_build.diff
+      ```
+
  * Build MariaDB MaxScale  
+     _**Note:** Make sure /usr/local/bin is in PATH._  
      ```bash
      cd /<source_root>/
      mkdir build && cd build	 
@@ -161,7 +179,7 @@ _**General Notes:**_
      make
      sudo make install
      ```  
-
+      
 ### 3. Run Testcases (Optional)         
 
  ```shell
