@@ -197,6 +197,7 @@ _**General Notes:**_
 
       Apply patch using command mentioned below:
       ```
+      cd /<source_root>/MaxScale
       patch maxctrl/build.sh < patch_maxctrl_build.diff
       ```
 
