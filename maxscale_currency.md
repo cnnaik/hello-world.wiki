@@ -11,10 +11,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ### 1. Install dependencies
-* RHEL (6.10)
-   ```
-   sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python
-   ```
+
 * RHEL (7.4, 7.5, 7.6)
    ```
    sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python
@@ -50,7 +47,7 @@ _**General Notes:**_
      export CFLAGS=-fsigned-char
      ```
 
- * Create a patch file patch_install.diff with the following contents: _**(Only for Ubuntu and SLES)**_
+ * Create a patch file `/<source_root>/MaxScale/patch_install.diff` with the following contents: _**(Only for Ubuntu and SLES)**_
      ```diff
      --- BUILD/install_build_deps_old.sh     2019-01-28 07:43:00.547920625 +0000
      +++ BUILD/install_build_deps.sh 2019-01-28 07:44:01.107920625 +0000
@@ -91,7 +88,7 @@ _**General Notes:**_
      ```
      patch BUILD/install_build_deps.sh < patch_install.diff
      ```
- * Create a patch file patch_install_rhel.diff with the following contents: _**(Only for RHEL)**_
+ * Create a patch file `/<source_root>/MaxScale/patch_install_rhel.diff` with the following contents: _**(Only for RHEL)**_
      ```diff
      --- ./BUILD/install_build_deps.sh.oldfile       2018-12-03 07:28:02.950870770 -0500
      +++ ./BUILD/install_build_deps.sh.newfile       2018-12-04 02:29:15.580870770 -0500
@@ -153,19 +150,52 @@ _**General Notes:**_
      ```
      _**Note:** Docker installation is optional. It's only required by the test_rest_api and test_maxctrl targets.Click [here](https://jira.mariadb.org/browse/MXS-2204) for details._
 
- * Create a patch file patch_maxctrl_build.diff with the following contents:
+
+ * Create a patch file `/<source_root>/MaxScale/maxctrl/pkg-fetch_build.diff` with the following contents :
+    ```diff
+    --- lib-es5/build_old.js        2019-01-28 08:45:14.447920625 +0000
+    +++ lib-es5/build.js    2019-01-28 08:45:43.197920625 +0000
+    @@ -195,7 +195,7 @@
+               case 0:
+               args = [];
+               cpu = { x86: 'ia32', x64: 'x64',
+    -            armv6: 'arm', armv7: 'arm', arm64: 'arm64' }[targetArch];
+    +            armv6: 'arm', armv7: 'arm', arm64: 'arm64', s390x: 's390x' }[targetArch];
+
+               args.push('--dest-cpu', cpu);
+               // first of all v8_inspector introduces the use
+    ```
+
+* Create a patch file `/<source_root>/MaxScale/maxctrl/pkg-fetch_system.diff` with the following contents :
+    ```diff
+    --- lib-es5/system_old.js       2019-01-28 08:48:19.437920625 +0000
+    +++ lib-es5/system.js   2019-01-28 08:49:04.767920625 +0000
+    @@ -106,7 +106,7 @@
+     }
+
+     function getKnownArchs() {
+    -  return ['x64', 'x86', 'armv6', 'armv7', 'arm64'];
+    +  return ['x64', 'x86', 'armv6', 'armv7', 'arm64', 's390x'];
+     }
+
+     var hostAbi = exports.hostAbi = getHostAbi();
+    ```
+
+ * Create a patch file `/<source_root>/MaxScale/patch_maxctrl_build.diff` with the following contents:
       ```diff
-      --- maxctrl/build_old.sh        2019-01-29 10:10:33.597054876 +0000
-      +++ maxctrl/build.sh    2019-01-29 10:12:55.357054876 +0000
-      @@ -19,4 +19,4 @@
+      --- build_old.sh        2019-01-31 10:49:56.059810484 +0000
+      +++ build.sh    2019-01-24 05:24:56.594663607 +0000
+      @@ -19,4 +19,6 @@
 
        npm install
        npm install pkg@4.3.4
       -node_modules/pkg/lib-es5/bin.js -t node6-linux-x64 .
-      +node_modules/pkg/lib-es5/bin.js -t node6-linux-s390x .   
+      +patch node_modules/pkg-fetch/lib-es5/build.js  < pkg-fetch_build.diff
+      +patch node_modules/pkg-fetch/lib-es5/system.js < pkg-fetch_system.diff
+      +node_modules/pkg/lib-es5/bin.js -t node6-linux-s390x .
       ```
 
-      Apply patch using command mention below:
+      Apply patch using command mentioned below:
       ```
       patch maxctrl/build.sh < patch_maxctrl_build.diff
       ```
