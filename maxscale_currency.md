@@ -86,15 +86,14 @@ _**General Notes:**_
       ```
      Apply patch using command mention below:
      ```
-     patch BUILD/install_build_deps.sh < patch_install.diff
+     patch --ignore-whitespace BUILD/install_build_deps.sh < patch_install.diff
      ```
  * Create a patch file `/<source_root>/MaxScale/patch_install_rhel.diff` with the following contents: _**(Only for RHEL)**_
      ```diff
-     --- ./BUILD/install_build_deps.sh.oldfile       2018-12-03 07:28:02.950870770 -0500
-     +++ ./BUILD/install_build_deps.sh.newfile       2018-12-04 02:29:15.580870770 -0500
-     
-     @@ -93,26 +93,26 @@
-     
+     --- BUILD/install_build_deps_old.sh     2019-01-29 09:26:47.167054876 +0000
+     +++ BUILD/install_build_deps.sh 2019-01-29 09:28:37.467054876 +0000
+     @@ -97,26 +97,26 @@
+
               # Enable it by default
               echo "source /opt/rh/devtoolset-7/enable" >> ~/.bashrc
      -    else
@@ -130,10 +129,10 @@ _**General Notes:**_
      +#    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
      +#fi
      +#sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-     
+
       cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
-      if [ "$cmake_version" \< "3.7.1" ] ; then
-     @@ -197,6 +197,6 @@
+      if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
+     @@ -205,8 +205,8 @@
       sudo make install
       popd
 
@@ -143,10 +142,12 @@ _**General Notes:**_
      +wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-s390x.tar.xz
      +tar -axf node-v6.11.2-linux-s390x.tar.xz
      +sudo cp -t /usr -r node-v6.11.2-linux-s390x/*
+
+      sudo rm -rf $tmpdir
      ```
      Apply patch using command mention below:
      ```
-     patch BUILD/install_build_deps.sh < patch_install_rhel.diff
+     patch --ignore-whitespace BUILD/install_build_deps.sh < patch_install_rhel.diff
      ```
      _**Note:** Docker installation is optional. It's only required by the test_rest_api and test_maxctrl targets.Click [here](https://jira.mariadb.org/browse/MXS-2204) for details._
 
