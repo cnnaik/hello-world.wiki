@@ -191,8 +191,8 @@ _**General Notes:**_
        npm install
        npm install pkg@4.3.4
       -node_modules/pkg/lib-es5/bin.js -t node6-linux-x64 .
-      +patch node_modules/pkg-fetch/lib-es5/build.js  < pkg-fetch_build.diff
-      +patch node_modules/pkg-fetch/lib-es5/system.js < pkg-fetch_system.diff
+      +patch --ignore-whitespace node_modules/pkg-fetch/lib-es5/build.js  < pkg-fetch_build.diff
+      +patch --ignore-whitespace node_modules/pkg-fetch/lib-es5/system.js < pkg-fetch_system.diff
       +node_modules/pkg/lib-es5/bin.js -t node6-linux-s390x .
       ```
 
