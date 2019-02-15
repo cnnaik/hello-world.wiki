@@ -52,9 +52,9 @@ _**General Notes:**_
      --- BUILD/install_build_deps_old.sh     2019-01-28 07:43:00.547920625 +0000
      +++ BUILD/install_build_deps.sh 2019-01-28 07:44:01.107920625 +0000
      @@ -111,12 +111,12 @@
-     fi
+      fi
 
-     # cmake
+      # cmake
      -wget -q http://max-tst-01.mariadb.com/ci-repository/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
      -if [ $? != 0 ] ; then
      -    echo "CMake can not be downloaded from Maxscale build server, trying from cmake.org"
@@ -68,8 +68,8 @@ _**General Notes:**_
      +#fi
      +#sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
 
-     cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
-     if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
+      cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
+      if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
      @@ -205,8 +205,8 @@
       sudo make install
       popd
@@ -203,7 +203,7 @@ _**General Notes:**_
       ```
 
  * Build MariaDB MaxScale  
-     _**Note:** Make sure /usr/local/bin is in PATH._  
+     _**Note:** Make sure `/usr/local/bin`  is in PATH._  
      ```bash
      cd /<source_root>/
      mkdir build && cd build	 
