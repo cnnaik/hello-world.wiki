@@ -49,9 +49,9 @@ _**General Notes:**_
 
  * Create a patch file `/<source_root>/MaxScale/patch_install.diff` with the following contents: _**(Only for Ubuntu and SLES)**_
      ```diff
-     --- BUILD/install_build_deps_old.sh     2019-01-28 07:43:00.547920625 +0000
-     +++ BUILD/install_build_deps.sh 2019-01-28 07:44:01.107920625 +0000
-     @@ -111,12 +111,12 @@
+     --- BUILD/install_build_deps_old.sh     2019-02-18 10:19:22.511464234 +0000
+     +++ BUILD/install_build_deps.sh 2019-02-18 10:21:55.011554188 +0000
+     @@ -111,13 +111,6 @@
       fi
 
       # cmake
@@ -61,16 +61,11 @@ _**General Notes:**_
      -    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
      -fi
      -sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-     +#wget -q http://max-tst-01.mariadb.com/ci-repository/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     +#if [ $? != 0 ] ; then
-     +#    echo "CMake can not be downloaded from Maxscale build server, trying from cmake.org"
-     +#    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     +#fi
-     +#sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-
+     -
       cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
       if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
-     @@ -205,8 +205,8 @@
+          echo "cmake does not work! Trying to build from source"
+     @@ -205,8 +198,8 @@
       sudo make install
       popd
 
@@ -90,9 +85,9 @@ _**General Notes:**_
      ```
  * Create a patch file `/<source_root>/MaxScale/patch_install_rhel.diff` with the following contents: _**(Only for RHEL)**_
      ```diff
-     --- BUILD/install_build_deps_old.sh     2019-01-29 09:26:47.167054876 +0000
-     +++ BUILD/install_build_deps.sh 2019-01-29 09:28:37.467054876 +0000
-     @@ -97,26 +97,26 @@
+     --- BUILD/install_build_deps_old.sh     2019-02-18 10:35:44.077054876 +0000
+     +++ BUILD/install_build_deps.sh 2019-02-18 10:36:38.717054876 +0000
+     @@ -97,27 +97,20 @@
 
               # Enable it by default
               echo "source /opt/rh/devtoolset-7/enable" >> ~/.bashrc
@@ -123,16 +118,11 @@ _**General Notes:**_
      -    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
      -fi
      -sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-     +#wget -q http://max-tst-01.mariadb.com/ci-repository/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     +#if [ $? != 0 ] ; then
-     +#    echo "CMake can not be downloaded from Maxscale build server, trying from cmake.org"
-     +#    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     +#fi
-     +#sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-
+     -
       cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
       if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
-     @@ -205,8 +205,8 @@
+          echo "cmake does not work! Trying to build from source"
+     @@ -205,8 +198,8 @@
       sudo make install
       popd
 
