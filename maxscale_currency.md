@@ -206,21 +206,20 @@ _**General Notes:**_
      sudo make install
      ```  
       
-### 3. Run Testcases (Optional)         
+### 3. Run Testcases (Optional)    
 
- ```shell
- cd /<source_root>/build
- make test
- ```          
-		  
+     cd /<source_root>/build
+     make test
+	  
 ### 4. Start MariaDB MaxScale
- ```shell
- cd /<source_root>/build
- sudo cp maxscale /usr/local/share/maxscale/
- sudo cp maxscale.conf /usr/local/share/maxscale/
- sudo ./postinst
- sudo /usr/local/bin/maxscale --user=maxscale
- ```	
+
+  ```bash
+   cd /<source_root>/build
+   sudo cp maxscale /usr/local/share/maxscale/
+   sudo cp maxscale.conf /usr/local/share/maxscale/
+   sudo ./postinst
+   sudo /usr/local/bin/maxscale --user=maxscale
+  ```	
 	 
 ## References:
 [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) 
