@@ -21,6 +21,7 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 	* With IBM SDK 
 		```
 		sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget 
+                 
 		```
 		
 	* With OpenJDK 
@@ -31,6 +32,7 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 	* With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) 
 		```
 		sudo yum install -y tar wget curl 
+                7.5 fontconfig.s390x
 		```
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 		
