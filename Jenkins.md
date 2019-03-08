@@ -31,8 +31,7 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 		
 	* With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) 
 		```
-		sudo yum install -y tar wget curl 
-                7.5 fontconfig.s390x
+		sudo yum install -y tar wget curl fontconfig.s390x
 		```
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 		
@@ -74,6 +73,8 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 	
 		```
 		sudo zypper install -y curl tar wget dejavu-fonts awk
+                12.3 fontconfig
+
 		```	
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
