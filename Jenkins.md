@@ -104,7 +104,6 @@ _**Note:** At the time of creation of these build instructions Jenkins was verif
 
 **_Note:_** 
   - _Open http://<ip_address>:8080 in your browser to access Web UI._	
-  - _To create docker jenkins slave node, build Jenkins Agent Docker JNLP image from dockerfiles present [here](https://github.com/linux-on-ibm-z/dockerfile-examples/) and follow instructions to run it [here](https://github.com/jenkinsci/docker-jnlp-slave/blob/master/README.md)._
 
 		   
 ### References:
