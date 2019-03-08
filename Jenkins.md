@@ -34,27 +34,9 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 		sudo yum install -y tar wget curl fontconfig.s390x
 		```
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
-		
 
-*	RHEL (7.6)
-	
-	* With IBM SDK 
-		```
-		 sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget 
-		```
+_**Note:** At the time of creation of these build instructions Jenkins was verified with AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) version (build openj9-0.12.1) ._
 		
-	* With OpenJDK 
-		```
-		 
-		```
-		
-	* With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) 
-		```
-		sudo yum install -y tar wget curl fontconfig.s390x		
-		```
-               * Download and install  AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here 
-(https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
-
 *	SLES (12 SP3, 15)
 	
 	* With IBM SDK 
@@ -72,11 +54,12 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
 	
 		```
-		sudo zypper install -y curl tar wget dejavu-fonts awk
-                12.3 fontconfig
+		sudo zypper install -y curl tar wget dejavu-fonts awk fontconfig
 
 		```	
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+_**Note:** At the time of creation of these build instructions Jenkins was verified with AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) version (build openj9-0.12.1) ._
 
 *	Ubuntu (16.04, 18.04)
 	
@@ -87,6 +70,8 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 		sudo apt-get install -y wget 
 		```
 		* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+ _**Note:**At the time of creation of these build instructions Jenkins was verified with IBM Java 8 version (build 8.0.5.27) ._
+
 		
 	* WIth OpenJDK 
 	
@@ -102,6 +87,8 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 		sudo apt-get install -y tar wget libfontconfig1
 		```	
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+_**Note:** At the time of creation of these build instructions Jenkins was verified with AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) version (build openj9-0.12.1) ._
 		
 * #### Set environment variables
 	```bash
