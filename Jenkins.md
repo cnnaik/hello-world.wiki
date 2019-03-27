@@ -61,6 +61,7 @@ The binary for Jenkins latest version is available and can be downloaded from [h
 
 _**Note:** At the time of creation of these build instructions Jenkins was verified with AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) version (build openj9-0.12.1) ._
 
+
 *	Ubuntu (16.04, 18.04)
 	
 	* With IBM SDK 
@@ -71,16 +72,16 @@ _**Note:** At the time of creation of these build instructions Jenkins was verif
 		```
 		* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
                                                                                                              
-_**Note:** At the time of creation of these build instructions Jenkins was verified withIBM Java 8  version (build 8.0.5.27) ._                                                                                                                                                                               
+_**Note:** At the time of creation of these build instructions Jenkins was verified with IBM Java 8  version (build 8.0.5.30) ._
 
 	* With OpenJDK 
-	
+
 		```
 		sudo apt-get update 
 		sudo apt-get install -y wget openjdk-8-jdk
 		```
 		
-	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	* With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
 	
 		```
 		sudo apt-get update
