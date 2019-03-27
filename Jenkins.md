@@ -2,7 +2,7 @@
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
 
-* Ubuntu (16.04, 18.04) have `2.150.3`
+* Ubuntu (16.04, 18.04) have `2.164.1`
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
