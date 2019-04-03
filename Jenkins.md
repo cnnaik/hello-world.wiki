@@ -86,7 +86,8 @@ _**Note:** At the time of creation of these build instructions Jenkins was verif
 		```
 		sudo apt-get update
 		sudo apt-get install -y tar wget libfontconfig1
-		```	
+		```   
+   
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
 _**Note:** At the time of creation of these build instructions Jenkins was verified with AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) version (build openj9-0.12.1) ._
