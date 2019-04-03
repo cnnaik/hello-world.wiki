@@ -7,7 +7,7 @@ Below versions of GlusterFS are available in respective distributions at the tim
 
 The instructions provided below specify the steps to build GlusterFS 4.1.5 on Linux on IBM Z for following distributions:
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
@@ -19,14 +19,29 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
 
 ## Building and Installing GlusterFS
 
-### Step 1: Install the dependencies
+### Step 1: Build using script
+
+ If you want to build GlusterFS using manual steps, go to STEP 2.
+
+ Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
+
+ ```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/build_glusterfs.sh
+ # Build GlusterFS
+bash build_glusterfs.sh   [Provide -t option for executing build with tests]
+ ```	
+
+ If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+
+### Step 2: Install the dependencies
 
 * RHEL (7.3, 7.4, 7.5)
   ```bash
-  yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel fuse-devel bc uuid-devel
+  yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel fuse-devel bc libuuid-devel
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```bash
   zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools libuuid-devel
   ```
@@ -68,7 +83,7 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
     ```
 	
 
-### Step 2: Download , Configure and Build GlusterFS
+### Step 3: Download , Configure and Build GlusterFS
 * Download and configure source
   ```bash
   cd /<source_root>/
@@ -116,7 +131,7 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
   ldconfig
   ```
 
-### Step 3: Run the test cases (optional)
+### Step 4: Run the test cases (optional)
 
 * Building xfsprogs 
   * Install Dependencies
@@ -412,7 +427,7 @@ _**Note:**_
 
 * _The changes for `io-threads.h` will allow weighted-rebalance.t test case to pass._
 
-* _The increased timeout value in `run-tests.sh` will allow `/tests/basic/afr/entry-self-heal.t`, `/tests/basic/afr/gfid-mismatch-resolution-with-cli.t`, `/tests/basic/afr/split-brain-healing.t`, `./tests/basic/tier/tier.t`, `/tests/bugs/nfs/bug-974972.t` test cases to pass._
+* _Increase the `run_timeout` value in `run-tests.sh` to fix tests failing due to timeout issue._
 
 * _The test failures below are observed on s390x due to the little endian/big endian specific hash values calculations and can be ignored. Community is looking into it. Refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1672480) for further info._  
 	`/tests/bugs/posix/bug-1619720.t`  
@@ -424,16 +439,16 @@ _**Note:**_
 
 * _For `/tests/bugs/glusterfs/bug-902610.t` test case : This feature is not supported by Gluster anymore and it will be removed in the later version. Refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1672480#c57) for details._
 
-* _For ssl-ciphers.t test case(Only for Sles 15) :  The test case is failing on s390x as well as on Intel x86. Refer [issue](https://github.com/gluster/glusterfs/issues/537) for details_
+* _For `ssl-ciphers.t` test case(Only for Sles 15) :  The test case is failing on s390x as well as on Intel x86. Refer [issue](https://github.com/gluster/glusterfs/issues/537) for details_
 
 * _Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
-### Step 4: Run the GlusterFS Daemon (Optional)
+### Step 5: Run the GlusterFS Daemon (Optional)
 ```bash
 glusterd
 ```
 
-### Step 5: Testing the GlusterFS volume (Optional)
+### Step 6: Testing the GlusterFS volume (Optional)
 
 Refer [Documentation](http://docs.gluster.org/en/latest/Quick-Start-Guide/Quickstart/#automatically-deploying-glusterfs-with-puppet-glustervagrant) for instructions.
 
