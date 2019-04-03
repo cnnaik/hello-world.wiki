@@ -355,6 +355,23 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
  
    cd
   ```
+
+* Make Changes to the file `/<source_root>/glusterfs/tests/basic/ec/ec-1468261.t`
+  ```diff
+   diff --git a/tests/basic/ec/ec-1468261.t b/tests/basic/ec/ec-1468261.t
+  index 027310295..61f567a9a 100644
+  --- a/tests/basic/ec/ec-1468261.t
+  +++ b/tests/basic/ec/ec-1468261.t
+  @@ -4,7 +4,7 @@
+   # changelog enabled on EC volume.
+   ###
+
+  -SCRIPT_TIMEOUT=300
+  +SCRIPT_TIMEOUT=600
+
+   . $(dirname $0)/../../include.rc
+   . $(dirname $0)/../../volume.rc 
+  ```
 * Make Changes to the file `/<source_root>/glusterfs/run-tests.sh`(Only for Ubuntu and SLES, Refer to the [issue](https://github.com/gluster/glusterfs/issues/531))
   ```diff
   diff --git a/run-tests.sh b/run-tests.sh
