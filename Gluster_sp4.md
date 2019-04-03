@@ -19,22 +19,7 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
 
 ## Building and Installing GlusterFS
 
-### Step 1: Build using script
-
- If you want to build GlusterFS using manual steps, go to STEP 2.
-
- Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
-
- ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/build_glusterfs.sh
- # Build GlusterFS
-bash build_glusterfs.sh   [Provide -t option for executing build with tests]
- ```	
-
- If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
-
-
-### Step 2: Install the dependencies
+### Step 1: Install the dependencies
 
 * RHEL (7.3, 7.4, 7.5)
   ```bash
@@ -83,7 +68,7 @@ bash build_glusterfs.sh   [Provide -t option for executing build with tests]
     ```
 	
 
-### Step 3: Download , Configure and Build GlusterFS
+### Step 2: Download , Configure and Build GlusterFS
 * Download and configure source
   ```bash
   cd /<source_root>/
@@ -131,7 +116,7 @@ bash build_glusterfs.sh   [Provide -t option for executing build with tests]
   ldconfig
   ```
 
-### Step 4: Run the test cases (optional)
+### Step 3: Run the test cases (optional)
 
 * Building xfsprogs 
   * Install Dependencies
@@ -443,12 +428,12 @@ _**Note:**_
 
 * _Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
-### Step 5: Run the GlusterFS Daemon (Optional)
+### Step 4: Run the GlusterFS Daemon (Optional)
 ```bash
 glusterd
 ```
 
-### Step 6: Testing the GlusterFS volume (Optional)
+### Step 5: Testing the GlusterFS volume (Optional)
 
 Refer [Documentation](http://docs.gluster.org/en/latest/Quick-Start-Guide/Quickstart/#automatically-deploying-glusterfs-with-puppet-glustervagrant) for instructions.
 
