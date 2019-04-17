@@ -426,6 +426,8 @@ _**Note:**_
 
 * _For `ssl-ciphers.t` test case(Only for Sles 15) :  The test case is failing on s390x as well as on Intel x86. Refer [issue](https://github.com/gluster/glusterfs/issues/537) for details_
 
+* _Few tests from `bugs` module are failing on Intel x86 as well. Refer [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1696633) for details_
+
 * _Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
 ### Step 4: Run the GlusterFS Daemon (Optional)
