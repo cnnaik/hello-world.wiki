@@ -126,9 +126,11 @@ _(You should be root to do the below changes). Include --ignore-whitespace optio
 * Ubuntu (16.04, 18.04, 19.04)
   * `/etc/apache2/apache2.conf`
     ```diff
-    @@ -219,3 +219,8 @@
+    --- /etc/apache2/apache2.conf_orig	2019-06-18 15:52:07.961956798 +0530
+    +++ /etc/apache2/apache2.conf	2019-06-18 15:53:35.382150820 +0530
+    @@ -225,3 +225,8 @@
      IncludeOptional sites-enabled/*.conf
-    
+ 
      # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
     +AddType application/x-httpd-php .php
     +ServerName localhost
@@ -139,15 +141,17 @@ _(You should be root to do the below changes). Include --ignore-whitespace optio
 
   * `/etc/apache2/sites-available/000-default.conf`
     ```diff
-	@@ -9,7 +9,7 @@
-            #ServerName www.example.com
-    
-            ServerAdmin webmaster@localhost
-    -       DocumentRoot /var/www/html
-    +       DocumentRoot /var/www/html/WordPress
-
-            # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
-            # error, crit, alert, emerg.
+    --- /etc/apache2/sites-available/000-default.conf_orig	2019-06-18 15:52:26.725558243 +0530
+    +++ /etc/apache2/sites-available/000-default.conf	2019-06-18 15:54:31.852903705 +0530
+    @@ -9,7 +9,7 @@
+ 	        #ServerName www.example.com
+ 
+ 	        ServerAdmin webmaster@localhost
+    -	DocumentRoot /var/www/html
+    +	DocumentRoot /var/www/html/WordPress
+ 
+ 	        # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+ 	        # error, crit, alert, emerg.
     ```
 
 #### 1.4) Download and install WordPress
