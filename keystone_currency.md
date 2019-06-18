@@ -86,41 +86,41 @@ _(You should be root to do the below changes). Include --ignore-whitespace optio
   
   * `/etc/apache2/default-server.conf` 
     ```diff
-    --- /etc/apache2/default-server.conf_orig       2019-06-18 06:57:55.298714625 +0000
-    +++ /etc/apache2/default-server.conf    2019-06-18 08:08:46.739451920 +0000
+    --- /etc/apache2/default-server.conf_orig	2019-06-18 06:57:55.298714625 +0000
+    +++ /etc/apache2/default-server.conf	2019-06-18 10:09:30.720084493 +0000
     @@ -3,12 +3,12 @@
      # deleted here, or overriden elswhere.
-     #
-
+     # 
+ 
     -DocumentRoot "/srv/www/htdocs"
     +DocumentRoot "/srv/www/htdocs/WordPress"
-
+ 
      #
      # Configure the DocumentRoot
      #
     -<Directory "/srv/www/htdocs">
     +<Directory "/srv/www/htdocs/WordPress">
-            # Possible values for the Options directive are "None", "All",
-            # or any combination of:
-            #   Indexes Includes FollowSymLinks SymLinksifOwnerMatch ExecCGI MultiViews
+ 	        # Possible values for the Options directive are "None", "All",
+ 	        # or any combination of:
+ 	        #   Indexes Includes FollowSymLinks SymLinksifOwnerMatch ExecCGI MultiViews
     ```
 
    * `/etc/apache2/httpd.conf`
 
       ```diff
-      --- /etc/apache2/httpd.conf_orig        2019-06-18 09:03:55.901418888 +0000
-      +++ /etc/apache2/httpd.conf     2019-06-18 09:05:34.897668037 +0000
-      @@ -226,3 +226,10 @@
-      #       putting its name into APACHE_CONF_INCLUDE_FILES in
-      #       /etc/sysconfig/apache2 -- this will make system updates
-      #       easier :)
-      +
-      +AddType application/x-httpd-php .php
-      +ServerName localhost
-      +<Directory />
-      + DirectoryIndex index.php
-      +</Directory>
-      +LoadModule php7_module /usr/lib64/apache2/mod_php7.so
+     --- /etc/apache2/httpd.conf_orig	2019-06-18 09:03:55.901418888 +0000
+     +++ /etc/apache2/httpd.conf	2019-06-18 09:05:34.897668037 +0000
+     @@ -226,3 +226,10 @@
+       #       putting its name into APACHE_CONF_INCLUDE_FILES in 
+       #       /etc/sysconfig/apache2 -- this will make system updates 
+       #       easier :) 
+     +
+     +AddType application/x-httpd-php .php
+     +ServerName localhost
+     +<Directory />
+     + DirectoryIndex index.php
+     +</Directory>
+     +LoadModule php7_module /usr/lib64/apache2/mod_php7.so
       ```
 
 * Ubuntu (16.04, 18.04, 19.04)
