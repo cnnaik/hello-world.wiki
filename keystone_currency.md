@@ -45,8 +45,9 @@ _**General Notes:**_
 
  #### 1.3) Make changes in the configuration file 
 _(You should be root to do the below changes). Include --ignore-whitespace option in the patch command_
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10)
   * `/etc/httpd/conf/httpd.conf`
+
     ```diff
 	--- /etc/httpd/conf/httpd.conf_orig     2019-06-18 01:44:18.694251985 -0400
     +++ /etc/httpd/conf/httpd.conf  2019-06-18 02:22:02.302641578 -0400
@@ -82,6 +83,43 @@ _(You should be root to do the below changes). Include --ignore-whitespace optio
     +</FilesMatch>
     ```
 
+* RHEL (7.4, 7.5, 7.6)
+
+  * `/etc/httpd/conf/httpd.conf`
+
+    ```diff
+    --- /etc/httpd/conf/httpd.conf_orig	2019-06-18 12:34:49.078128838 +0000
+    +++ /etc/httpd/conf/httpd.conf	2019-06-19 05:15:35.908798531 +0000
+    @@ -117,7 +117,7 @@
+     # documents. By default, all requests are taken from this directory, but
+     # symbolic links and aliases may be used to point to other locations.
+     #
+    -DocumentRoot "/var/www/html"
+    +DocumentRoot "/var/www/html/WordPress"
+ 
+     #
+     # Relax access to content within /var/www.
+    @@ -129,7 +129,7 @@
+     </Directory>
+ 
+     # Further relax access to the default document root:
+    -<Directory "/var/www/html">
+    +<Directory "/var/www/html/WordPress">
+         #
+         # Possible values for the Options directive are "None", "All",
+         # or any combination of:
+    @@ -352,3 +352,10 @@
+     #
+     # Load config files in the "/etc/httpd/conf.d" directory, if any.
+     IncludeOptional conf.d/*.conf
+    +ServerName localhost
+    +<Directory />
+    + DirectoryIndex index.php
+    +</Directory>
+    +<FilesMatch \.php$>
+    +SetHandler application/x-httpd-php
+    +</FilesMatch>
+    ```
 * SLES (12 SP4, 15)
   
   * `/etc/apache2/default-server.conf` 
