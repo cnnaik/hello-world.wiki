@@ -44,7 +44,7 @@ _**General Notes:**_
  Instructions for building PHP can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-PHP). Follow instructions till step 1.7 (choose option `Without intl extensions`) 
 
  #### 1.3) Make changes in the configuration file 
-_(You should be root to do the below changes). Include --ignore-whitespace option in the patch command_
+_(You should be root to do the below changes). 
 * RHEL (6.10)
   * `/etc/httpd/conf/httpd.conf`
 
@@ -179,17 +179,17 @@ _(You should be root to do the below changes). Include --ignore-whitespace optio
 
   * `/etc/apache2/sites-available/000-default.conf`
     ```diff
-    --- /etc/apache2/sites-available/000-default.conf_orig	2019-06-18 15:52:26.725558243 +0530
-    +++ /etc/apache2/sites-available/000-default.conf	2019-06-18 15:54:31.852903705 +0530
-    @@ -9,7 +9,7 @@
- 	        #ServerName www.example.com
- 
- 	        ServerAdmin webmaster@localhost
-    -	DocumentRoot /var/www/html
-    +	DocumentRoot /var/www/html/WordPress
- 
- 	        # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
- 	        # error, crit, alert, emerg.
+	--- /etc/apache2/sites-available/000-default.conf_orig	2019-06-18 15:52:26.725558243 +0530
+	+++ /etc/apache2/sites-available/000-default.conf	2019-06-18 15:54:31.852903705 +0530
+	@@ -9,7 +9,7 @@
+		#ServerName www.example.com
+	 
+		ServerAdmin webmaster@localhost
+	-	DocumentRoot /var/www/html
+	+	DocumentRoot /var/www/html/WordPress
+	 
+		# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+		# error, crit, alert, emerg.
     ```
 
 #### 1.4) Download and install WordPress
