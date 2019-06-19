@@ -44,7 +44,7 @@ _**General Notes:**_
  Instructions for building PHP can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-PHP). Follow instructions till step 1.7 (choose option `Without intl extensions`) 
 
  #### 1.3) Make changes in the configuration file 
-_(You should be root to do the below changes). 
+_(You should be root to do the below changes)._ 
 * RHEL (6.10)
   * `/etc/httpd/conf/httpd.conf`
 
