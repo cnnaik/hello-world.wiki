@@ -96,12 +96,12 @@ _(You should be root to do the below changes). Include --ignore-whitespace optio
      #
     -DocumentRoot "/var/www/html"
     +DocumentRoot "/var/www/html/WordPress"
- 
+
      #
      # Relax access to content within /var/www.
     @@ -129,7 +129,7 @@
      </Directory>
- 
+
      # Further relax access to the default document root:
     -<Directory "/var/www/html">
     +<Directory "/var/www/html/WordPress">
@@ -129,18 +129,18 @@ _(You should be root to do the below changes). Include --ignore-whitespace optio
     @@ -3,12 +3,12 @@
      # deleted here, or overriden elswhere.
      # 
- 
+  
     -DocumentRoot "/srv/www/htdocs"
     +DocumentRoot "/srv/www/htdocs/WordPress"
- 
+  
      #
      # Configure the DocumentRoot
      #
     -<Directory "/srv/www/htdocs">
     +<Directory "/srv/www/htdocs/WordPress">
- 	        # Possible values for the Options directive are "None", "All",
- 	        # or any combination of:
- 	        #   Indexes Includes FollowSymLinks SymLinksifOwnerMatch ExecCGI MultiViews
+		# Possible values for the Options directive are "None", "All",
+		# or any combination of:
+		#   Indexes Includes FollowSymLinks SymLinksifOwnerMatch ExecCGI MultiViews
     ```
 
    * `/etc/apache2/httpd.conf`
