@@ -657,13 +657,13 @@ _**General Notes:**_
 	sed -i 's/0.14.4/0.13.4/g' Dockerfile
 	docker build -f Dockerfile -t functions/alpine:latest .
 	cd ../ && rm -rf alpine/
-  ```
-		
-*  #### Apply the bootstrap changes during deployment   
+  ```	
+      
+*   #### Apply the bootstrap changes during deployment   
 
    ```shell
-	cd $GOPATH/src/github.com/openfaas-incubator/ofc-bootstrap/
-	sed -i 's/Always/IfNotPresent/g' templates/edge-auth-dep.yml
+	   cd $GOPATH/src/github.com/openfaas-incubator/ofc-bootstrap/
+	   sed -i 's/Always/IfNotPresent/g' templates/edge-auth-dep.yml
    ```
 		
 *  #### Update the ofc-bootstrap scripts
