@@ -661,7 +661,7 @@ _**General Notes:**_
    
 *   #### Apply the bootstrap changes during deployment   
 
-   ```shell
+   ```bash
 	   cd $GOPATH/src/github.com/openfaas-incubator/ofc-bootstrap/
 	   sed -i 's/Always/IfNotPresent/g' templates/edge-auth-dep.yml
    ```
