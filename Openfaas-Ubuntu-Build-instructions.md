@@ -657,8 +657,8 @@ _**General Notes:**_
 	sed -i 's/0.14.4/0.13.4/g' Dockerfile
 	docker build -f Dockerfile -t functions/alpine:latest .
 	cd ../ && rm -rf alpine/
-  ```	
-      
+  ```   
+   
 *   #### Apply the bootstrap changes during deployment   
 
    ```shell
