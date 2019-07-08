@@ -9,7 +9,7 @@ _**General Notes:**_
 
 ### Prerequisites 
  * Docker 18.06 
- * Need to have Kubernetes Cluster v1.13.2
+ * Kubernetes Cluster v1.13.2 Setup
 
 ### Step 1: Install dependencies
 
