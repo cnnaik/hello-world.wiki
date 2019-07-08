@@ -541,7 +541,6 @@ _**General Notes:**_
 	*   Build image `functions/of-git-tar`
 		```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/git-tar
-		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/git-tar
 		rm -rf template/
 		faas-cli template pull  <git_URL>
 		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image  functions/of-git-tar:0.12.2 --lang Dockerfile --handler . --name git-tar
@@ -676,27 +675,27 @@ _**General Notes:**_
 
 	*   Apply the below patch to  `scripts/deploy-cloud-components.sh`.
 		```diff
-		diff --git a/scripts/deploy-cloud-components.sh b/scripts/deploy-cloud-components.sh
-		index e841c2f..8db81f2 100755
-		--- a/scripts/deploy-cloud-components.sh
-		+++ b/scripts/deploy-cloud-components.sh
-		@@ -17,7 +17,7 @@ if [ "$ENABLE_OAUTH" = "true" ] ; then
-			 kubectl apply -f ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml
-		 else
-			 #  Disable auth service by pointing the router at the echo function:
-		-    sed s/auth.openfaas/echo.openfaas-fn/g ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml | kubectl apply -f -
-		+    sed 's/edge-auth.openfaas/echo.openfaas-fn/g' ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml | kubectl apply -f -
-		 fi
-		 kubectl apply -f ./tmp/openfaas-cloud/yaml/core/edge-router-svc.yml
-
-		@@ -66,7 +66,7 @@ faas-cli deploy
-		 if [ "$GITLAB" = "true" ] ; then
-			 cp ../generated-gitlab.yml ./gitlab.yml
-			 echo "Deploying gitlab functions..."
-		-    faas deploy -f ./gitlab.yml
-		+    faas-cli deploy -f ./gitlab.yml
-		 fi
-		``
+		--- scripts/deploy-cloud-components.sh_orig	2019-07-08 10:51:46.268870198 +0000
+                +++ scripts/deploy-cloud-components.sh	2019-07-08 10:52:21.891227857 +0000
+                @@ -17,7 +17,7 @@
+                kubectl apply -f ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml
+  else
+     #  Disable auth service by pointing the router at the echo function:
+-    sed s/auth.openfaas/echo.openfaas-fn/g ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml | kubectl apply -f -
++    sed 's/edge-auth.openfaas/echo.openfaas-fn/g' ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml | kubectl apply -f -
+ fi
+ kubectl apply -f ./tmp/openfaas-cloud/yaml/core/edge-router-svc.yml
+ 
+@@ -66,7 +66,7 @@
+ if [ "$GITLAB" = "true" ] ; then
+     cp ../generated-gitlab.yml ./gitlab.yml
+     echo "Deploying gitlab functions..."
+-    faas deploy -f ./gitlab.yml
++    faas-cli deploy -f ./gitlab.yml
+ fi
+ 
+ cd ./dashboard
+		```
 		
 	*  Apply the below patch to `scripts/clone-cloud-components.sh`		
 		```diff
