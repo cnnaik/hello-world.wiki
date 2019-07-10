@@ -1,7 +1,7 @@
 # ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿Building OpenFaas
 
 The instructions provided below specify the steps to build OpenFaas and OpenFaas Cloud components on Linux on IBM Z for following distributions:
-*	RHEL (7.6)
+*	RHEL (7.2)
 
 _**General Notes:**_   
 * _When following the steps below please use a super user unless otherwise specified._  
@@ -462,8 +462,8 @@ _**General Notes:**_
 	*   Create `Dockerfile` with following content.
         ```diff
 		FROM golang:1.12-alpine
-		RUN apk add --no-cache make git && go get github.com/bitnami-labs/sealed-secrets/cmd/kubeseal \
-			&&  cd src/github.com/bitnami-labs/sealed-secrets/ \
+		RUN apk add --no-cache make git && go get github.com/bitnami-labs/sealed-secrets/cmd/kubeseal  \
+			&& cd src/github.com/bitnami-labs/sealed-secrets/ && git checkout v0.7.0 \
 			&& make && chmod +x controller kubeseal \
 			&& cp controller /usr/local/bin/ && cp kubeseal /usr/local/bin/
 
@@ -479,6 +479,7 @@ _**General Notes:**_
 	*   Build the image
         ```shell
 		cd $SOURCE_ROOT 
+
 		mkdir nginx-ingress-controller && cd $SOURCE_ROOT/nginx-ingress-controller
 		wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/0.24.1/build_nginx-ingress-controller.sh
 		bash build_nginx-ingress-controller.sh -y
@@ -763,6 +764,24 @@ _**General Notes:**_
 		 helm upgrade openfaas --install openfaas/openfaas \
 		 ```
 
+	*   Apply the below patch to `templates/stack.yml`
+	     ```diff
+		diff --git a/templates/stack.yml b/templates/stack.yml
+		index d877f83..ede557c 100644
+		--- a/templates/stack.yml
+		+++ b/templates/stack.yml
+		@@ -49,7 +49,7 @@ functions:
+		git-tar:
+			lang: dockerfile
+			handler: ./git-tar
+		-    image: functions/of-git-tar:0.13.0
+		+    image: functions/of-git-tar:0.12.2
+			labels:
+			openfaas-cloud: "1"
+			role: openfaas-system
+		```
+		 
+
 
 
 ### Step 3:  Deploy OpenFaaS Cloud
@@ -798,5 +817,7 @@ _**General Notes:**_
 
 	## References:
 	https://github.com/openfaas-incubator/ofc-bootstrap#create-your-own-inityaml
+
 	https://github.com/openfaas/openfaas-cloud/blob/0.9.4/docs/GITLAB.md
+
 	https://www.openfaas.com/blog/openfaas-cloud-gitlab/
