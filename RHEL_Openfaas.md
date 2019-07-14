@@ -1,26 +1,26 @@
 # ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿Building OpenFaas
 
 The instructions provided below specify the steps to build OpenFaas and OpenFaas Cloud components on Linux on IBM Z for following distributions:
-*	RHEL (7.2)
+*	RHEL (7.6)
 
 _**General Notes:**_   
 * _When following the steps below please use a super user unless otherwise specified._  
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Prerequisites 
- * Docker 18.06 
- * Kubernetes Cluster v1.13.2 Setup
+ * Docker 18.06.2
+ * Kubernetes v1.10 or newer cluster
 
 ### Step 1: Install dependencies
 
    ```shell
      export SOURCE_ROOT=/<source_root>/
-     yum install -y make curl
+     yum install -y make curl tar wget git vim patch
    ```
-*    Install Go 1.10.4
+*    Install Go 1.11.4
 	 ```shell
 	 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/build_go.sh
-	 bash build_go.sh -v 1.10.4
+	 bash build_go.sh -v 1.11.4
 	 mkdir $SOURCE_ROOT/go
 	 export GOPATH=$SOURCE_ROOT/go
 	 ``` 
@@ -94,11 +94,11 @@ _**General Notes:**_
 *  #### Build the image `openfaas/faas-swarm`
 
 	*   Download the source code
-           ```shell
-		   go get -d github.com/openfaas/faas-swarm
-           cd $GOPATH/src/github.com/openfaas/faas-swarm
-           git checkout 0.6.2
-		   ```
+        ```shell
+        go get -d github.com/openfaas/faas-swarm
+        cd $GOPATH/src/github.com/openfaas/faas-swarm
+        git checkout 0.6.2
+        ```
 	*   Modify the `Dockerfile` 
            ```shell	
 		   sed -i 's/RUN license-check/#RUN license-check/g' Dockerfile
@@ -119,24 +119,10 @@ _**General Notes:**_
 			mkdir -p Prometheus && cd Prometheus
 			wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Prometheus/Dockerfile
 		   ```
-    *   Modify the `Dockerfile` as  below
-		```diff
-		--- Dockerfile  2019-06-07 06:59:06.372589452 +0000
-		+++ Dockerfile.prom-s390x       2019-06-03 13:15:24.893720284 +0000
-		@@ -54,5 +54,5 @@
-		 #Export port
-		 EXPOSE 9090
-		 VOLUME [ "/prometheus" ]
-		-
-		+ENTRYPOINT [ "/prometheus/prometheus" ]
-		 CMD prometheus --config.file=/etc/prometheus/prometheus.yml --web.console.libraries=/etc/prometheus/console_libraries --web.console.templates=/etc/prometheus/consoles
-		```
 	*   Build the image
            ```shell	   
 			docker build -f Dockerfile -t prom/prometheus:v2.7.1-s390x .
 		   ```
-
-
 
 *  #### Build the image `openfaas/queue-worker`
 
@@ -150,7 +136,6 @@ _**General Notes:**_
            ```shell	   
 		   docker build -f Dockerfile -t openfaas/queue-worker:0.7.2-s390x .
 		   ```
-
 
 *  #### Build the image `prom/alertmanager`
 
@@ -201,10 +186,9 @@ _**General Notes:**_
 		sed -i '/window/a RUN CGO_ENABLED=0 GOOS=linux   GOARCH=s390x go build -v -a -tags netgo -installsuffix netgo -ldflags "-s -w -X github.com/nats-io/nats-streaming-server/version.GITCOMMIT=`git rev-parse --short HEAD`" -o pkg/linux-s390x/nats-streaming-server && cp pkg/linux-s390x/nats-streaming-server /' Dockerfile
         ```
 	*   Build the image
-        ```shell	 		
+           ```shell	 		
 		docker build -f Dockerfile -t nats-streaming:0.11.2-s390x .
-		```
-
+		   ```
 
 *  #### Build the `faas-cli` binary & `openfaas/faas-cli` image
 	*   Download the source code
@@ -212,7 +196,7 @@ _**General Notes:**_
 			cd $GOPATH/src/github.com/openfaas
 			go get github.com/openfaas/faas-cli && cd faas-cli/
 			git checkout 0.8.14
-			go build
+			CGO_ENABLED=0 GOOS=linux go build -a -ldflags '-extldflags "-static"' -installsuffix cgo -o faas-cli .
 			cp faas-cli /usr/bin
            ```
 	*   Modify the `Dockerfile` as  below
@@ -233,7 +217,7 @@ _**General Notes:**_
 		   cd $GOPATH/src/github.com/openfaas/faas/watchdog
 		   git checkout tags/0.13.4
 
-		   GOARCH=s390x CGO_ENABLED=0 GOOS=linux go build -a -ldflags "-s -w  -X main.GitCommit=$GIT_COMMIT -X main.Version=$VERSION" -installsuffix cgo -o watchdog . && cp watchdog fwatchdog
+		   GOARCH=s390x CGO_ENABLED=0 GOOS=linux go build -a -ldflags "-s -w  -X main.GitCommit=$GIT_COMMIT -X main.Version=$VERSION" -installsuffix cgo -o watchdog . && cp watchdog /usr/bin/fwatchdog
 		   ```
 	*   Create Dockerfile named `Dockerfile.s390x` with following content	 
         ```diff		   
@@ -302,13 +286,21 @@ _**General Notes:**_
 		cd rootfs && wget https://storage.googleapis.com/kubernetes-helm/helm-v2.13.1-linux-s390x.tar.gz
 		tar -xzvf helm-v2.13.1-linux-s390x.tar.gz && cp linux-s390x/tiller . && cp linux-s390x/helm .
         cp linux-s390x/helm /usr/bin
+		cp linux-s390x/tiller /usr/bin
 		rm -rf helm-v2.13.1-linux-s390x.tar.gz linux-s390x/
-		```
+	    ```
 	*   Build the image
-        ```shell	
+	    ```shell	
 		docker build -f Dockerfile -t gcr.io/kubernetes-helm/tiller:v2.13.1 .
-		```
-
+	    ```
+	*	Initialize Helm
+	    ```shell
+		kubectl create clusterrolebinding tiller-cluster-admin \
+		--clusterrole=cluster-admin \
+		--serviceaccount=kube-system:default
+		helm init --tiller-image gcr.io/kubernetes-helm/tiller:v2.13.1
+	    ```
+	    
 *  #### Build the image `openfaas/faas-netes`
 	*   Download the source code
            ```shell
@@ -463,7 +455,7 @@ _**General Notes:**_
         ```diff
 		FROM golang:1.12-alpine
 		RUN apk add --no-cache make git && go get github.com/bitnami-labs/sealed-secrets/cmd/kubeseal  \
-			&& cd src/github.com/bitnami-labs/sealed-secrets/ && git checkout v0.7.0 \
+			&&  cd src/github.com/bitnami-labs/sealed-secrets/ && git checkout v0.7.0 \
 			&& make && chmod +x controller kubeseal \
 			&& cp controller /usr/local/bin/ && cp kubeseal /usr/local/bin/
 
@@ -486,6 +478,35 @@ _**General Notes:**_
 		docker tag quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x:0.24.1 quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.24.1
 		```
 
+	*	Customize the `nginx-ingress-controller` helm charts
+		```shell
+		cd $SOURCE_ROOT/nginx-ingress-controller
+		git clone --recursive https://github.com/helm/charts.git
+		cd charts/stable
+		```
+
+		*	Apply the below patch to `nginx-ingress/values.yaml`
+			```diff
+			--- nginx-ingress/values.yaml_orig	2019-07-12 00:07:23.846879737 -0400
+			+++ nginx-ingress/values.yaml	2019-07-12 00:54:20.447029528 -0400
+			@@ -5,7 +5,7 @@
+			   name: controller
+			   image:
+			     repository: quay.io/kubernetes-ingress-controller/nginx-ingress-controller
+			-    tag: "0.25.0"
+			+    tag: "0.24.1"
+			     pullPolicy: IfNotPresent
+			     # www-data -> uid 33
+			     runAsUser: 33
+			```
+
+		*	Package the helm charts
+			```shell
+			helm package nginx-ingress
+    		cp nginx-ingress-1.10.0.tgz $GOPATH/src/github.com/openfaas/faas-netes/docs/
+			```
+    
+
 *  #### Build `kubeseal`
 
    ```shell
@@ -493,6 +514,7 @@ _**General Notes:**_
 	cd $GOPATH/src/github.com/bitnami-labs/sealed-secrets/cmd/kubeseal
 	git checkout v0.7.0
 	go build
+	cp kubeseal /usr/bin/kubeseal
    ```
 
    _**Note:**  Warnings related to No GO files should be ignored._
@@ -507,7 +529,10 @@ _**General Notes:**_
 	cd edge-router && docker build -f Dockerfile -t openfaas/edge-router:0.6.1 .
 	cd ../of-builder && docker build -f Dockerfile -t openfaas/of-builder:0.6.2 .
    ```
-
+ 
+ _**Note:**  Warnings related to No GO files should be ignored._
+ 
+ 
 *  #### Build the image `k8s.gcr.io/defaultbackend`
 	*   Download the source code
 	    ```shell
@@ -533,121 +558,203 @@ _**General Notes:**_
 		docker build -f Dockerfile.404-server -t k8s.gcr.io/defaultbackend-amd64:1.5 .
 		```
 		_**Note:** Leave the tag as amd64 otherwise we need to create local helm charts._
+		
+*  #### Build the image `openfaas/of-watchdog:0.5.3`
+	*   Download the source code
+	    ```shell
+		go get github.com/openfaas-incubator/of-watchdog
+		cd $GOPATH/src/github.com/openfaas-incubator/of-watchdog
+		git checkout 0.5.3
 
+		CGO_ENABLED=0 GOOS=linux go build -a -ldflags '-extldflags "-static"' -installsuffix cgo -o of-watchdog . && cp of-watchdog /usr/bin/of-watchdog	
+        ```
+
+	*   Create `Dockerfile.s390x` with below content
+
+          ```shell
+          
+          FROM s390x/golang:1.10
+
+          RUN mkdir -p /go/src/github.com/openfaas-incubator/of-watchdog
+          WORKDIR /go/src/github.com/openfaas-incubator/of-watchdog
+
+          COPY vendor              vendor
+          COPY config              config
+          COPY executor            executor
+          COPY metrics             metrics
+          COPY metrics             metrics
+          COPY main.go             .
+
+          # Run a gofmt and exclude all vendored code.
+          #RUN test -z "$(gofmt -l $(find . -type f -name '*.go' -not -path "./vendor/*"))"
+
+          #RUN go test -v ./...
+
+          # Stripping via -ldflags "-s -w"
+          RUN CGO_ENABLED=0 GOOS=linux go build -a -ldflags '-extldflags "-static"' -installsuffix cgo -o of-watchdog . \
+              && cp of-watchdog /fwatchdog		
+          ```		
+	*   Build the image
+        ```shell
+		docker build -f Dockerfile.s390x -t openfaas/of-watchdog:0.5.3 .
+        ```	
 *  #### Build the `openfaas-fn` images
 
-   _**Note:** These instructions assume that you have a Gitlab instance serving modified Templates compatible with s390x architecture.  These modifications to templates include replacing `openfaas/classic-watchdog:0.13.4` instances in Dockerfiles with s390x compiled `fwatchdog`.  In the below instructions replace the <git_URL> with your project instance eg. http://my.gitlab/username/s390xtemplates.git._   
 	*   Build image `functions/of-git-tar`
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/git-tar
 		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image  functions/of-git-tar:0.12.2 --lang Dockerfile --handler . --name git-tar
+		cp /usr/bin/faas-cli .
+		cp /usr/bin/fwatchdog .	
 		```
+
+		*	Modify the `handler.go` file.
+			```
+			--- function/handler.go_org	2019-07-14 01:03:19.934133583 -0400
+			+++ function/handler.go	2019-07-14 01:11:46.033434436 -0400
+			@@ -8,6 +8,7 @@
+			    "log"
+			    "net/http"
+			    "os"
+			+   "os/exec"
+			    "path"
+			    "strconv"
+			    "strings"
+			@@ -155,6 +156,15 @@
+					}
+					os.Exit(-1)
+				}
+
+			+	repCmd := exec.Command("cp", "/tmp/fixtemplate.sh", clonePath)
+			+   err = repCmd.Start()
+			+   err = repCmd.Wait()
+			+
+			+   repCmd = exec.Command("sh", "fixtemplate.sh")
+			+   repCmd.Dir = clonePath
+			+   err = repCmd.Start()
+			+   err = repCmd.Wait()
+			
+			    var shrinkWrapPath string
+			    shrinkWrapPath, err = shrinkwrap(pushEvent, clonePath)
+				
+			```
+
+
+		*	Modify the `Dockerfile` as below.
+			```diff
+			--- Dockerfile_orig	2019-07-14 00:57:14.794503742 -0400
+			+++ Dockerfile	2019-07-14 01:01:49.044223601 -0400
+			@@ -1,9 +1,8 @@
+			 FROM golang:1.10-alpine3.9 as build
+			+ COPY faas-cli /usr/local/bin/faas-cli
+			+ COPY fwatchdog /usr/bin/fwatchdog
+			
+			  RUN apk --no-cache add curl \ 
+			-     && echo "Pulling watchdog binary from GitHub." \
+			-     && curl -sSL https://github.com/openfaas/faas/releases/download/0.13.0/fwatchdog > /usr/bin/fwatchdog \
+			-     && curl -sSL https://github.com/openfaas/faas-cli/releases/download/0.8.10/faas-cli > /usr/local/bin/faas-cli \
+				  && chmod +x /usr/bin/fwatchdog \
+				  && chmod +x /usr/local/bin/faas-cli \
+				  &&  apk del curl --no-cache
+			@@ -38,6 +37,16 @@
+		
+			  COPY --from=build /go/src/handler/handler    .
+			  COPY --from=build /usr/bin/fwatchdog         .
+			+ RUN echo "#!/bin/sh" >> /tmp/fixtemplate.sh && \
+			+     echo "for dir in template/*"  >> /tmp/fixtemplate.sh && \
+			+     echo "do" >> /tmp/fixtemplate.sh && \
+			+     echo " dockerfile=\`find \$dir -name Dockerfile\`" >> /tmp/fixtemplate.sh && \
+			+     echo " sed -i 's/--from=watchdog \/fwatchdog/fwatchdog/' \$dockerfile" >> /tmp/fixtemplate.sh && \
+			+     echo " sed -i '/classic-watchdog/d' \$dockerfile" >> /tmp/fixtemplate.sh && \
+			+     echo " dirD=\`echo \$dockerfile|rev|cut -d\"/\" -f2-|rev\`" >> /tmp/fixtemplate.sh && \
+			+     echo " cp /home/app/fwatchdog \$dirD/" >> /tmp/fixtemplate.sh && \
+			+     echo "done" >> /tmp/fixtemplate.sh && \
+			+     chmod 755 /tmp/fixtemplate.sh
+			
+			  COPY --from=build /usr/local/bin/faas-cli    /usr/local/bin/faas-cli
+			  RUN chmod 777 /tmp
+
+			```
+
+		*	Build the image
+			```
+			faas-cli build --image  functions/of-git-tar:0.12.2 --lang Dockerfile --handler . --name git-tar
+        	```
 	*   Build image `functions/of-buildshiprun`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/buildshiprun
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/of-buildshiprun:0.11.1 --lang go --handler . --name buildshiprun
-		```
+		faas-cli build --image functions/of-buildshiprun:0.11.1 --lang go --handler . --name buildshiprun
+        ```
 	*   Build image `functions/github-event`		
-		```shell		
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/github-event
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/github-event:0.8.0 --lang go --handler . --name github-event
+		faas-cli build --image functions/github-event:0.8.0 --lang go --handler . --name github-event
 		```		
 	*   Build image `functions/import-secrets`		
-		```shell	
+        ```shell	
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/import-secrets
-		rm -rf template/
-		faas-cli template pull <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/import-secrets:0.3.3 --lang go --handler . --name import-secrets
-		```
+		faas-cli build --image functions/import-secrets:0.3.3 --lang go --handler . --name import-secrets	
+        ```
 	*   Build image `functions/system-metrics`		
-		```shell		
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/system-metrics
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/system-metrics:0.1.1 --lang go --handler . --name system-metrics
-		```
+		faas-cli build --image functions/system-metrics:0.1.1 --lang go --handler . --name system-metrics		
+        ```
 		
 	*   Build image `functions/github-status`		
-		```shell	
+        ```shell	
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/github-status
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/github-status:0.3.6 --lang go --handler . --name github-status
+		faas-cli build --image functions/github-status:0.3.6 --lang go --handler . --name github-status
 		```
 	*   Build image `functions/garbage-collect`		
-		```shell	
+        ```shell	
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/garbage-collect
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/garbage-collect:0.4.4 --lang go --handler . --name garbage-collect
-		```
+		faas-cli build --image functions/garbage-collect:0.4.4 --lang go --handler . --name garbage-collect	
+        ```
 	*   Build image `functions/pipeline-log:0.3.3`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/pipeline-log
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image  functions/pipeline-log:0.3.3 --lang go --handler . --name pipeline-log
-		```
+		faas-cli build --image  functions/pipeline-log:0.3.3 --lang go --handler . --name pipeline-log		
+        ```
 	*   Build image `functions/github-push`		
-		```shell		
+        ```shell	
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/github-push
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image  functions/github-push:0.7.3 --lang go --handler . --name github-push
+		faas-cli build --image  functions/github-push:0.7.3 --lang go --handler . --name github-push		
 		```
 	*   Build image `functions/audit-event`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/audit-event
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/audit-event:0.1.2 --lang go --handler . --name audit-event
+		faas-cli build --image functions/audit-event:0.1.2 --lang go --handler . --name audit-event		
 		```
 	*   Build image `functions/list-functions`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/list-functions
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/list-functions:0.4.7 --lang go --handler . --name list-functions
+		faas-cli build --image functions/list-functions:0.4.7 --lang go --handler . --name list-functions
+		docker tag functions/list-functions:0.4.7 functions/list-functions:0.4.8	
 		```
-		
 	*   Build image `functions/of-cloud-dashboard`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/dashboard
 		make
-		rm -rf template/
-		faas-cli template pull  <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/of-cloud-dashboard:0.4.3 --lang node --handler . --name dashboard
+		faas-cli template pull https://github.com/openfaas-incubator/node10-express-template	
+		faas-cli build --image functions/of-cloud-dashboard:0.4.3 --lang node --handler . --name dashboard	
 		```
-
 	*   Build image `functions/gitlab-status`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/gitlab-status
-		rm -rf template/
-		faas-cli template pull <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/gitlab-status:0.1.1 --lang go --handler . --name gitlab-status
-		```
+		faas-cli build --image functions/gitlab-status:0.1.1 --lang go --handler . --name gitlab-status		
+        ```
 
 	*   Build image `functions/gitlab-push`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/gitlab-push
-		rm -rf template/
-		faas-cli template pull <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/gitlab-push:0.2.1 --lang go --handler . --name gitlab-push
-		```
-		
+		faas-cli build --image functions/gitlab-push:0.2.1 --lang go --handler . --name gitlab-push		
+        ```	
 	*   Build image `functions/gitlab-event`		
-		```shell
+        ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/gitlab-event
-		rm -rf template/
-		faas-cli template pull <git_URL>
-		OPENFAAS_TEMPLATE_URL=<git_URL> faas-cli build --image functions/gitlab-event:0.1.2 --lang go --handler . --name gitlab-event
-		```
+		faas-cli build --image functions/gitlab-event:0.1.2 --lang go --handler . --name gitlab-event		
+        ```
 		
 *  #### Build image `functions/alpine`		
 
@@ -683,7 +790,7 @@ _**General Notes:**_
          else
             #  Disable auth service by pointing the router at the echo function:
         -    sed s/auth.openfaas/echo.openfaas-fn/g ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml | kubectl    apply -f -
-        +    sed 's/edge-auth.openfaas/echo.openfaas-fn/g' ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml |     kubectl apply -f -
+        +    sed 's/edge-auth.openfaas/echo.openfaas-fn/g' ./tmp/openfaas-cloud/yaml/core/edge-router-dep.yml | kubectl apply -f -
          fi
          kubectl apply -f ./tmp/openfaas-cloud/yaml/core/edge-router-svc.yml
         
@@ -711,6 +818,22 @@ _**General Notes:**_
 		+sed -i 's/Always/IfNotPresent/g' yaml/core/edge-router-dep.yml
 		+sed -i 's/Always/IfNotPresent/g' yaml/core/of-builder-dep.yml
 		```
+	*	Apply the below patch to `templates/stack.yml`
+		```diff
+		diff --git a/templates/stack.yml b/templates/stack.yml
+		index d877f83..ede557c 100644
+		--- a/templates/stack.yml
+		+++ b/templates/stack.yml
+		@@ -49,7 +49,7 @@ functions:
+		   git-tar:
+		     lang: dockerfile
+		     handler: ./git-tar
+		-    image: functions/of-git-tar:0.13.0
+		+    image: functions/of-git-tar:0.12.2
+		     labels:
+		       openfaas-cloud: "1"
+		       role: openfaas-system
+		```
 	*	Apply the below patch to `scripts/create-tiller.sh`
 		```diff
 		diff --git a/scripts/create-tiller.sh b/scripts/create-tiller.sh
@@ -722,31 +845,33 @@ _**General Notes:**_
 		-
 		-helm init --skip-refresh --upgrade --service-account tiller
 		+helm init --skip-refresh  --service-account tiller
-		```
+		```		
+		
 	*	Apply the below patch to `scripts/export-sealed-secret-pubcert.sh`
 		```diff
 		diff --git a/scripts/export-sealed-secret-pubcert.sh b/scripts/export-sealed-secret-pubcert.sh
-		index babee7d..a0793d8 100755
+		index babee7d..b560418 100755
 		--- a/scripts/export-sealed-secret-pubcert.sh
 		+++ b/scripts/export-sealed-secret-pubcert.sh
-		@@ -10,9 +10,13 @@ then
+		@@ -5,14 +5,12 @@ then
+		     GOOS=$(go env GOOS)
+		     GOARCH=$(go env GOARCH)
+
+		-    release=$(curl -sI https://github.com/bitnami-labs/sealed-secrets/releases/latest | grep Location | awk -F"/" '{ printf "%s", $NF }' | tr -d '\r')
+		+    #release=$(curl -sI https://github.com/bitnami-labs/sealed-secrets/releases/latest | grep Location | awk -F"/" '{ printf "%s", $NF }' | tr -d '\r')
+
 		 #    release=$(curl --silent "https://api.github.com/repos/bitnami-labs/sealed-secrets/releases/latest" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')
-			 echo "SealedSecrets release: $release"
-		 
+		-    echo "SealedSecrets release: $release"
+		-
 		-    curl -sLSf https://github.com/bitnami/sealed-secrets/releases/download/$release/kubeseal-$GOOS-$GOARCH > kubeseal && \
 		-    chmod +x kubeseal
-		+    #curl -sLSf https://github.com/bitnami/sealed-secrets/releases/download/$release/kubeseal-$GOOS-$GOARCH > kubeseal && \
-		+    #chmod +x kubeseal
-		+    go get -d github.com/bitnami-labs/sealed-secrets/cmd/kubeseal
 		+    cd $GOPATH/src/github.com/bitnami-labs/sealed-secrets/cmd/kubeseal
-		+    git checkout $release 
-		+    go build
+		+    cp kubeseal /usr/bin/kubeseal
 		 fi
-		 
+
 		-./kubeseal --fetch-cert --controller-name=ofc-sealedsecrets-sealed-secrets > tmp/pub-cert.pem && \
-		-  cat tmp/pub-cert.pem
-		+./kubeseal --fetch-cert --controller-name=ofc-sealedsecrets-sealed-secrets > tmp/pubcert.pem && \
-		+  cat tmp/pubcert.pem
+		+/usr/bin/kubeseal --fetch-cert --controller-name=ofc-sealedsecrets-sealed-secrets > tmp/pub-cert.pem && \
+		   cat tmp/pub-cert.pem
 		```
 	*	Apply the below patch to `scripts/install-openfaas.sh`
 		```diff
@@ -764,32 +889,40 @@ _**General Notes:**_
 		 helm upgrade openfaas --install openfaas/openfaas \
 		 ```
 
-	*   Apply the below patch to `templates/stack.yml`
-	     ```diff
-		diff --git a/templates/stack.yml b/templates/stack.yml
-		index d877f83..ede557c 100644
-		--- a/templates/stack.yml
-		+++ b/templates/stack.yml
-		@@ -49,7 +49,7 @@ functions:
-		git-tar:
-			lang: dockerfile
-			handler: ./git-tar
-		-    image: functions/of-git-tar:0.13.0
-		+    image: functions/of-git-tar:0.12.2
-			labels:
-			openfaas-cloud: "1"
-			role: openfaas-system
+	*	Add the file `minio-sa.yml` in `ofc-bootstrap/scripts`
+		```shell
+		apiVersion: v1
+		kind: ServiceAccount
+		metadata:
+		  namespace: openfaas
+		  name: cloud-minio
 		```
-		 
+  	*	Apply the below patch to `scripts/install-minio.sh`
+		```diff
+		@@ -3,6 +3,7 @@
+		 export ACCESS_KEY=$(kubectl get secret -n openfaas-fn s3-access-key -o jsonpath='{.data.s3-access-key}'| base64 --decode)
+		 export SECRET_KEY=$(kubectl get secret -n openfaas-fn s3-secret-key -o jsonpath='{.data.s3-secret-key}'| base64 --decode)
 
-
+		+kubectl apply -f $GOPATH/src/github.com/openfaas-incubator/ofc-bootstrap/scripts/minio-sa.yml
+		 helm install --name cloud-minio --namespace openfaas \
+		    --set accessKey="$ACCESS_KEY",secretKey="$SECRET_KEY",replicas=1,persistence.enabled=false,service.port=9000,service.type=NodePort \
+		   stable/minio
+		```
+	*	Apply the below patch to `scripts/install-nginx.sh`
+		```diff
+		--- install-nginx.sh_orig	2019-07-12 00:14:36.146909734 -0400
+		+++ install-nginx.sh	2019-07-12 00:47:41.037009544 -0400
+		@@ -1,4 +1,5 @@
+		 #!/bin/bash
+		
+		-echo helm install stable/nginx-ingress --name nginxingress --set rbac.create=true$ADDITIONAL_SET
+		-helm install stable/nginx-ingress --name nginxingress --set rbac.create=true$ADDITIONAL_SET
+		+echo helm install openfaas/nginx-ingress --name nginxingress --set rbac.create=true$ADDITIONAL_SET
+		+helm repo add openfaas http://127.0.0.1:8879/charts
+		+helm install openfaas/nginx-ingress --name nginxingress --set rbac.create=true$ADDITIONAL_SET
+		```
 
 ### Step 3:  Deploy OpenFaaS Cloud
-
-*  #### Initialize Helm
-    ```shell
-	 
-	```
 
 *  #### Serve local helm chart
 	```shell
@@ -805,7 +938,6 @@ _**General Notes:**_
    
 	* _Ensure you have a private Docker registry setup to hold OpenFaas functions deployed by the OpenFaas Cloud pipeline._
 	* _Gitlab acount to host your OpenFaaS functions and appropriate Hooks to trigger the build._
-	* _An internal server to serve required binaries and Helm charts for the installation_
 	* _A DNS server as required by OpenFaas Cloud installation_
     
 	_Once all the required images have been built by preceding steps and init.yaml file has been created as per_ _ofc-bootstarp [instructions](https://github.com/openfaas-incubator/ofc-bootstrap#create-your-own-inityaml), you can start the deployment as follows:_
