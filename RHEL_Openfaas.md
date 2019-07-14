@@ -613,30 +613,29 @@ _**General Notes:**_
 			--- function/handler.go_org	2019-07-14 01:03:19.934133583 -0400
 			+++ function/handler.go	2019-07-14 01:11:46.033434436 -0400
 			@@ -8,6 +8,7 @@
-			    "log"
-			    "net/http"
-			    "os"
-			+   "os/exec"
-			    "path"
-			    "strconv"
-			    "strings"
+				"log"
+				"net/http"
+				"os"
+			+	"os/exec"
+				"path"
+				"strconv"
+				"strings"
 			@@ -155,6 +156,15 @@
 					}
 					os.Exit(-1)
 				}
 
 			+	repCmd := exec.Command("cp", "/tmp/fixtemplate.sh", clonePath)
-			+   err = repCmd.Start()
-			+   err = repCmd.Wait()
+			+	err = repCmd.Start()
+			+	err = repCmd.Wait()
 			+
-			+   repCmd = exec.Command("sh", "fixtemplate.sh")
-			+   repCmd.Dir = clonePath
-			+   err = repCmd.Start()
-			+   err = repCmd.Wait()
+			+	repCmd = exec.Command("sh", "fixtemplate.sh")
+			+	repCmd.Dir = clonePath
+			+	err = repCmd.Start()
+			+	err = repCmd.Wait()
 			
-			    var shrinkWrapPath string
-			    shrinkWrapPath, err = shrinkwrap(pushEvent, clonePath)
-				
+				var shrinkWrapPath string
+				shrinkWrapPath, err = shrinkwrap(pushEvent, clonePath)
 			```
 
 
@@ -729,8 +728,7 @@ _**General Notes:**_
 	*   Build image `functions/list-functions`		
         ```shell
 		cd $GOPATH/src/github.com/openfaas/openfaas-cloud/list-functions
-		faas-cli build --image functions/list-functions:0.4.7 --lang go --handler . --name list-functions
-		docker tag functions/list-functions:0.4.7 functions/list-functions:0.4.8	
+		faas-cli build --image functions/list-functions:0.4.7 --lang go --handler . --name list-functions	
 		```
 	*   Build image `functions/of-cloud-dashboard`		
         ```shell
@@ -820,19 +818,27 @@ _**General Notes:**_
 		```
 	*	Apply the below patch to `templates/stack.yml`
 		```diff
-		diff --git a/templates/stack.yml b/templates/stack.yml
-		index d877f83..ede557c 100644
-		--- a/templates/stack.yml
-		+++ b/templates/stack.yml
-		@@ -49,7 +49,7 @@ functions:
-		   git-tar:
-		     lang: dockerfile
-		     handler: ./git-tar
+		--- stack.yml_old       2019-07-14 11:37:57.845814918 -0400
+		+++ stack.yml   2019-07-14 11:39:26.415784855 -0400
+		@@ -49,7 +49,7 @@
+		git-tar:
+			lang: dockerfile
+			handler: ./git-tar
 		-    image: functions/of-git-tar:0.13.0
 		+    image: functions/of-git-tar:0.12.2
-		     labels:
-		       openfaas-cloud: "1"
-		       role: openfaas-system
+			labels:
+			openfaas-cloud: "1"
+			role: openfaas-system
+		@@ -179,7 +179,7 @@
+		list-functions:
+			lang: go
+			handler: ./list-functions
+		-    image: functions/list-functions:0.4.8
+		+    image: functions/list-functions:0.4.7
+			labels:
+			openfaas-cloud: "1"
+			role: openfaas-system
+
 		```
 	*	Apply the below patch to `scripts/create-tiller.sh`
 		```diff
