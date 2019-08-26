@@ -114,7 +114,7 @@ export SOURCE_ROOT=/<source_root>/
       ```  
 
   * Configure `collectd.conf`   
-     * Edit `/opt/collectd/etc/collectd.conf`(on RHEL and SLES) and `/etc/collectd/collectd.conf`(on Ubuntu) to enable network and write_http plugins
+     * Edit `/opt/collectd/etc/collectd.conf` to enable network and write_http plugins (For RHEL and SLES)
         ```diff     
 		--- /opt/collectd/etc/collectd.conf_orig	2019-08-26 08:33:56.053856419 +0000
 		+++ /opt/collectd/etc/collectd.conf	2019-08-26 08:35:24.676521877 +0000
@@ -168,7 +168,28 @@ export SOURCE_ROOT=/<source_root>/
 		+  </Node>
 		+</Plugin>
         ```   
-
+     * Edit `/etc/collectd/collectd.conf` to enable network and write_http plugins (For Ubuntu)
+        ```diff  
+		--- /etc/collectd/collectd.conf_old	2019-08-22 09:52:08.219292319 +0000
+		+++ /etc/collectd/collectd.conf	2019-08-26 11:36:56.964723192 +0000
+		@@ -1312,4 +1312,16 @@
+		 <Include "/etc/collectd/collectd.conf.d">
+			Filter "*.conf"
+		 </Include>
+		+LoadPlugin network
+		+<Plugin network>
+		+  Server "localhost" "25826"
+		+</Plugin>
+		 
+		+LoadPlugin write_http
+		+<Plugin write_http>
+		+  <Node "collectd_exporter">
+		+    URL "http://localhost:9103/collectd-post"
+		+    Format "JSON"
+		+    StoreRates false
+		+  </Node>
+		+</Plugin>
+		```
   * Start collectd service
 
      * RHEL and SLES : 
