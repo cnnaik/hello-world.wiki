@@ -22,9 +22,9 @@ export SOURCE_ROOT=/<source_root>/
 
         sudo yum install -y make cmake gcc wget tar git bzip2
 
-* SLES (12 SP3, 15)   
+* SLES (15)   
         
-        sudo zypper install -y make cmake gcc gcc-c++ wget tar git bzip2
+        sudo zypper install -y make cmake gcc gcc-c++ wget tar git bzip2 patch
 
 * Ubuntu (16.04, 18.04)   
 
