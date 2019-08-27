@@ -210,7 +210,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo service collectd start
       ```
 
-  * Restart collectd exporter service and open `http://<ip_address>:9090` in your browser to access Web UI.  
+  * Open `http://<ip_address>:9090` in your browser to access Web UI.  
 
 ### References
 * https://github.com/prometheus/collectd_exporter   
