@@ -20,7 +20,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * RHEL (7.4, 7.5, 7.6)   
 
-        sudo yum install -y make cmake gcc wget tar git bzip2
+        sudo yum install -y make cmake gcc wget tar git bzip2 patch
 
 * SLES (15)   
         
@@ -28,7 +28,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * Ubuntu (16.04, 18.04)   
 
-        sudo apt-get install -y make cmake gcc g++ wget tar git  
+        sudo apt-get install -y make cmake gcc g++ wget tar git patch 
 
 #### 1.2) Other dependencies  
 * Go - Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
